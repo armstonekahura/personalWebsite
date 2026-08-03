@@ -1,4 +1,3 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +6,92 @@
     <title>ArmaX Developer | Armstone Kahura</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        /* Emergency fallback styles */
+        #contactMe {
+            display: block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+        .contact-form-container {
+            display: grid !important;
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+        }
+        @media (min-width: 768px) {
+            .contact-form-container {
+                grid-template-columns: 1fr 1fr !important;
+            }
+        }
+        .contact-info-card {
+            background: rgba(30, 41, 59, 0.3) !important;
+            padding: 1.5rem !important;
+            border-radius: 0.75rem !important;
+            border: 1px solid rgba(30, 41, 59, 0.3) !important;
+            margin-bottom: 1.5rem !important;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100% !important;
+            background: rgba(30, 41, 59, 0.5) !important;
+            border: 1px solid rgba(30, 41, 59, 0.3) !important;
+            border-radius: 0.5rem !important;
+            padding: 0.75rem 1rem !important;
+            color: #ffffff !important;
+            margin-bottom: 1rem !important;
+        }
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: #94A3B8 !important;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none !important;
+            border-color: #67e8f9 !important;
+        }
+        .contact-form label {
+            color: #ffffff !important;
+            font-size: 0.875rem !important;
+            font-weight: 500 !important;
+            margin-bottom: 0.5rem !important;
+            display: block !important;
+        }
+        .btn-submit {
+            background: #67e8f9 !important;
+            color: #1e293b !important;
+            padding: 0.75rem 2rem !important;
+            border-radius: 0.5rem !important;
+            font-weight: bold !important;
+            border: none !important;
+            cursor: pointer !important;
+            width: 100% !important;
+            font-size: 1.125rem !important;
+        }
+        .btn-submit:hover {
+            opacity: 0.8 !important;
+        }
+        .icon-circle {
+            width: 3.5rem !important;
+            height: 3.5rem !important;
+            background: rgba(103, 232, 249, 0.2) !important;
+            border-radius: 0.75rem !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #67e8f9 !important;
+            font-size: 1.5rem !important;
+            flex-shrink: 0 !important;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
@@ -74,10 +159,10 @@
                         <p class="leading-relaxed mb-10 text-color-text-dark">With experience in Laravel, TailwindCSS, and modern technologies, I build functional and beautiful digital solutions.</p>
                         
                         <div class="flex flex-wrap gap-3 justify-center md:justify-start">
-                            <a href="#portfolio" class="btn-primary">
+                            <a href="#portfolio" class="bg-color-text-mary text-color-primary px-8 py-3 rounded-md font-bold hover:opacity-80 transition-all duration-200">
                                 <i class="fas fa-code mr-2"></i>View My Work
                             </a>
-                            <a href="#contactMe" class="btn-secondary">
+                            <a href="#contactMe" class="border border-color-text-mary text-color-text-mary px-8 py-3 rounded-md font-bold hover:bg-color-text-mary hover:text-color-primary transition-all duration-200">
                                 <i class="fas fa-envelope mr-2"></i>Contact Me
                             </a>
                         </div>
@@ -98,27 +183,10 @@
             <div class="container">
                 <div class="text-center mb-12">
                     <h4 class="text-color-text-mary font-semibold text-sm uppercase tracking-wider">My Portfolio</h4>
-                    <h2 class="section-title">Featured <span class="text-color-text-mary">Projects</span></h2>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2 section-title text-color-text-light">Featured <span class="text-color-text-mary">Projects</span></h2>
                     <p class="text-color-text-dark mt-4 max-w-2xl mx-auto">Here are some of the projects I've worked on. Each project showcases my skills and dedication to quality.</p>
                 </div>
 
-                <!-- Project Filters -->
-                <div class="flex flex-wrap justify-center gap-3 mb-10">
-                    <button onclick="filterProjects('all')" class="filter-btn bg-color-text-mary text-color-primary px-6 py-2 rounded-full font-semibold hover:opacity-80 transition-all duration-200" data-filter="all">
-                        All
-                    </button>
-                    <button onclick="filterProjects('web')" class="filter-btn bg-transparent border border-color-text-mary text-color-text-mary px-6 py-2 rounded-full font-semibold hover:bg-color-text-mary hover:text-color-primary transition-all duration-200" data-filter="web">
-                        Web Apps
-                    </button>
-                    <button onclick="filterProjects('mobile')" class="filter-btn bg-transparent border border-color-text-mary text-color-text-mary px-6 py-2 rounded-full font-semibold hover:bg-color-text-mary hover:text-color-primary transition-all duration-200" data-filter="mobile">
-                        Mobile Apps
-                    </button>
-                    <button onclick="filterProjects('backend')" class="filter-btn bg-transparent border border-color-text-mary text-color-text-mary px-6 py-2 rounded-full font-semibold hover:bg-color-text-mary hover:text-color-primary transition-all duration-200" data-filter="backend">
-                        Backend
-                    </button>
-                </div>
-
-                <!-- Projects Grid -->
                 <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div class="col-span-full text-center py-10">
                         <div class="loading-spinner"></div>
@@ -133,7 +201,7 @@
             <div class="container">
                 <div class="text-center mb-12">
                     <h4 class="text-color-text-mary font-semibold text-sm uppercase tracking-wider">My Blog</h4>
-                    <h2 class="section-title">Latest <span class="text-color-text-mary">Articles</span></h2>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2 section-title text-color-text-light">Latest <span class="text-color-text-mary">Articles</span></h2>
                     <p class="text-color-text-dark mt-4 max-w-2xl mx-auto">Sharing knowledge and insights about software development, technology, and more.</p>
                 </div>
 
@@ -151,7 +219,7 @@
             <div class="container">
                 <div class="text-center mb-12">
                     <h4 class="text-color-text-mary font-semibold text-sm uppercase tracking-wider">About Me</h4>
-                    <h2 class="section-title">Who <span class="text-color-text-mary">I Am</span></h2>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2 section-title text-color-text-light">Who <span class="text-color-text-mary">I Am</span></h2>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-12 items-center">
@@ -177,10 +245,10 @@
                         </div>
 
                         <div class="flex flex-wrap gap-4">
-                            <a href="#contactMe" class="btn-primary">
+                            <a href="#contactMe" class="bg-color-text-mary text-color-primary px-8 py-3 rounded-md font-bold hover:opacity-80 transition-all duration-200">
                                 <i class="fas fa-paper-plane mr-2"></i>Hire Me
                             </a>
-                            <button onclick="downloadCV()" class="btn-secondary">
+                            <button onclick="downloadCV()" class="border border-color-text-mary text-color-text-mary px-8 py-3 rounded-md font-bold hover:bg-color-text-mary hover:text-color-primary transition-all duration-200">
                                 <i class="fas fa-file-pdf mr-2"></i>Download CV
                             </button>
                         </div>
@@ -190,67 +258,145 @@
         </section>
 
         <!-- Contact Section -->
-        <section id="contactMe" class="py-20">
+        <section id="contactMe" class="py-20" style="display: block !important;">
             <div class="container">
                 <div class="text-center mb-12">
                     <h4 class="text-color-text-mary font-semibold text-sm uppercase tracking-wider">Get In Touch</h4>
-                    <h2 class="section-title">Contact <span class="text-color-text-mary">Me</span></h2>
+                    <h2 class="text-4xl md:text-5xl font-bold mt-2 text-color-text-light">Contact <span class="text-color-text-mary">Me</span></h2>
+                    <div style="width: 60px; height: 4px; background: #67e8f9; margin: 10px auto 0; border-radius: 2px;"></div>
                     <p class="text-color-text-dark mt-4 max-w-2xl mx-auto">Have a project in mind? Let's work together and create something amazing.</p>
                 </div>
 
-                <div class="grid md:grid-cols-2 gap-12">
-                    <div class="fade-in">
-                        <div class="space-y-6">
-                            <div class="flex items-start gap-4 p-4 rounded-lg bg-color-primary/30 border border-color-primary/30">
-                                <div class="w-12 h-12 bg-color-text-mary/20 rounded-full flex items-center justify-center text-color-text-mary text-xl flex-shrink-0">
+                <div class="contact-form-container" style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
+                    <!-- @media (min-width: 768px) {
+                        .contact-form-container {
+                            grid-template-columns: 1fr 1fr;
+                        }
+                    } -->
+                    
+                    <!-- Contact Info -->
+                    <div>
+                        <div class="contact-info-card" style="background: rgba(30, 41, 59, 0.3); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid rgba(30, 41, 59, 0.3); margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                <div style="width: 3.5rem; height: 3.5rem; background: rgba(103, 232, 249, 0.2); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; color: #67e8f9; font-size: 1.5rem; flex-shrink: 0;">
                                     <i class="fas fa-envelope"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-semibold text-color-text-light">Email</h4>
-                                    <p class="text-color-text-dark">armstone.kahura@example.com</p>
+                                    <h4 style="color: #ffffff; font-weight: 600; font-size: 1.125rem;">Email</h4>
+                                    <p style="color: #94A3B8; margin-top: 0.25rem;">armstonekahura@gmail.com</p>
+                                    <p style="color: #94A3B8; font-size: 0.875rem;">I'll respond within 24 hours</p>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-4 p-4 rounded-lg bg-color-primary/30 border border-color-primary/30">
-                                <div class="w-12 h-12 bg-color-text-mary/20 rounded-full flex items-center justify-center text-color-text-mary text-xl flex-shrink-0">
+                        </div>
+                        
+                        <div class="contact-info-card" style="background: rgba(30, 41, 59, 0.3); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid rgba(30, 41, 59, 0.3); margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                <div style="width: 3.5rem; height: 3.5rem; background: rgba(103, 232, 249, 0.2); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; color: #67e8f9; font-size: 1.5rem; flex-shrink: 0;">
                                     <i class="fas fa-phone"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-semibold text-color-text-light">Phone</h4>
-                                    <p class="text-color-text-dark">+254 700 000 000</p>
+                                    <h4 style="color: #ffffff; font-weight: 600; font-size: 1.125rem;">Phone</h4>
+                                    <p style="color: #94A3B8; margin-top: 0.25rem;">+254 700 000 000</p>
+                                    <p style="color: #94A3B8; font-size: 0.875rem;">Mon-Fri, 9am - 6pm</p>
                                 </div>
                             </div>
-                            <div class="flex items-start gap-4 p-4 rounded-lg bg-color-primary/30 border border-color-primary/30">
-                                <div class="w-12 h-12 bg-color-text-mary/20 rounded-full flex items-center justify-center text-color-text-mary text-xl flex-shrink-0">
+                        </div>
+                        
+                        <div class="contact-info-card" style="background: rgba(30, 41, 59, 0.3); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid rgba(30, 41, 59, 0.3); margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: flex-start; gap: 1rem;">
+                                <div style="width: 3.5rem; height: 3.5rem; background: rgba(103, 232, 249, 0.2); border-radius: 0.75rem; display: flex; align-items: center; justify-content: center; color: #67e8f9; font-size: 1.5rem; flex-shrink: 0;">
                                     <i class="fas fa-map-marker-alt"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-semibold text-color-text-light">Location</h4>
-                                    <p class="text-color-text-dark">Nairobi, Kenya</p>
+                                    <h4 style="color: #ffffff; font-weight: 600; font-size: 1.125rem;">Location</h4>
+                                    <p style="color: #94A3B8; margin-top: 0.25rem;">Nairobi, Kenya</p>
+                                    <p style="color: #94A3B8; font-size: 0.875rem;">Available for remote work</p>
                                 </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-card" style="background: rgba(30, 41, 59, 0.3); padding: 1.5rem; border-radius: 0.75rem; border: 1px solid rgba(30, 41, 59, 0.3);">
+                            <h4 style="color: #ffffff; font-weight: 600; font-size: 1.125rem; margin-bottom: 1rem;">Connect With Me</h4>
+                            <div style="display: flex; gap: 1rem;">
+                                <a href="https://github.com/armstonekahura" target="_blank" style="width: 3rem; height: 3rem; background: rgba(30, 41, 59, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #67e8f9; font-size: 1.25rem; transition: all 0.3s ease; text-decoration: none;">
+                                    <i class="fa-brands fa-github"></i>
+                                </a>
+                                <a href="#" style="width: 3rem; height: 3rem; background: rgba(30, 41, 59, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #67e8f9; font-size: 1.25rem; transition: all 0.3s ease; text-decoration: none;">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" style="width: 3rem; height: 3rem; background: rgba(30, 41, 59, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #67e8f9; font-size: 1.25rem; transition: all 0.3s ease; text-decoration: none;">
+                                    <i class="fa-brands fa-twitter"></i>
+                                </a>
+                                <a href="#" style="width: 3rem; height: 3rem; background: rgba(30, 41, 59, 0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #67e8f9; font-size: 1.25rem; transition: all 0.3s ease; text-decoration: none;">
+                                    <i class="fa-brands fa-youtube"></i>
+                                </a>
                             </div>
                         </div>
                     </div>
 
-                    <div class="fade-in">
-                        <form id="contact-form" class="space-y-4" onsubmit="handleContact(event)">
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <input type="text" name="full_name" placeholder="Full Name" required class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
-                                <input type="email" name="email" placeholder="Email Address" required class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
+                    <!-- Contact Form - NOW VISIBLE -->
+                    <div class="fade-in" style="background: rgba(30, 41, 59, 0.2); padding: 2rem; border-radius: 0.75rem; border: 1px solid rgba(30, 41, 59, 0.3);">
+                        <h3 style="color: #ffffff; font-size: 1.5rem; font-weight: bold; margin-bottom: 1.5rem;">Send Me a Message</h3>
+                        
+                        <form class="contact-form" id="contact-form" onsubmit="handleContact(event)">
+                            <div style="margin-bottom: 1rem;">
+                                <label style="color: #ffffff; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; display: block;">Full Name <span style="color: #67e8f9;">*</span></label>
+                                <input type="text" name="full_name" placeholder="John Doe" required style="width: 100%; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(30, 41, 59, 0.3); border-radius: 0.5rem; padding: 0.75rem 1rem; color: #ffffff; outline: none; transition: border-color 0.3s ease;">
                             </div>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <input type="tel" name="phone" placeholder="Phone Number" class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
-                                <input type="text" name="subject" placeholder="Subject" required class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <label style="color: #ffffff; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; display: block;">Email Address <span style="color: #67e8f9;">*</span></label>
+                                <input type="email" name="email" placeholder="john@example.com" required style="width: 100%; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(30, 41, 59, 0.3); border-radius: 0.5rem; padding: 0.75rem 1rem; color: #ffffff; outline: none; transition: border-color 0.3s ease;">
                             </div>
-                            <textarea name="message" rows="5" placeholder="Your Message" required class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark resize-none"></textarea>
-                            <button type="submit" class="w-full bg-color-text-mary text-color-primary px-8 py-3 rounded-lg font-bold hover:opacity-80 transition-all duration-200">
-                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <label style="color: #ffffff; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; display: block;">Phone Number</label>
+                                <input type="tel" name="phone" placeholder="+254 700 000 000" style="width: 100%; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(30, 41, 59, 0.3); border-radius: 0.5rem; padding: 0.75rem 1rem; color: #ffffff; outline: none; transition: border-color 0.3s ease;">
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <label style="color: #ffffff; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; display: block;">Subject <span style="color: #67e8f9;">*</span></label>
+                                <input type="text" name="subject" placeholder="Project Inquiry" required style="width: 100%; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(30, 41, 59, 0.3); border-radius: 0.5rem; padding: 0.75rem 1rem; color: #ffffff; outline: none; transition: border-color 0.3s ease;">
+                            </div>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="color: #ffffff; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem; display: block;">Message <span style="color: #67e8f9;">*</span></label>
+                                <textarea name="message" rows="5" placeholder="Tell me about your project..." required style="width: 100%; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(30, 41, 59, 0.3); border-radius: 0.5rem; padding: 0.75rem 1rem; color: #ffffff; outline: none; resize: vertical; min-height: 120px; transition: border-color 0.3s ease; font-family: inherit;"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-submit" style="width: 100%; background: #67e8f9; color: #1e293b; padding: 0.875rem 2rem; border-radius: 0.5rem; font-weight: bold; border: none; cursor: pointer; font-size: 1.125rem; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                <i class="fas fa-paper-plane"></i> Send Message
                             </button>
+                            
+                            <p style="color: #94A3B8; font-size: 0.875rem; text-align: center; margin-top: 0.75rem;">
+                                <i class="fas fa-lock" style="margin-right: 0.25rem;"></i> Your information is safe with me
+                            </p>
                         </form>
-                        <div id="form-success" style="display: none;" class="mt-4 p-4 bg-green-500/20 border border-green-500 rounded-lg text-green-400">
-                            <i class="fas fa-check-circle mr-2"></i> Message sent successfully!
+                        
+                        <!-- Success Message -->
+                        <div id="form-success" style="display: none; margin-top: 1.5rem; padding: 1.5rem; background: rgba(34, 197, 94, 0.1); border: 2px solid #22c55e; border-radius: 0.75rem; color: #4ade80;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div style="width: 2.5rem; height: 2.5rem; background: rgba(34, 197, 94, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h4 style="font-weight: bold; font-size: 1.125rem; color: #4ade80;">Message Sent Successfully!</h4>
+                                    <p style="color: #4ade80; font-size: 0.875rem; opacity: 0.8;">Thank you for reaching out. I'll get back to you soon.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div id="form-error" style="display: none;" class="mt-4 p-4 bg-red-500/20 border border-red-500 rounded-lg text-red-400">
-                            <i class="fas fa-exclamation-circle mr-2"></i> Failed to send message. Please try again.
+                        
+                        <!-- Error Message -->
+                        <div id="form-error" style="display: none; margin-top: 1.5rem; padding: 1.5rem; background: rgba(239, 68, 68, 0.1); border: 2px solid #ef4444; border-radius: 0.75rem; color: #f87171;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div style="width: 2.5rem; height: 2.5rem; background: rgba(239, 68, 68, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                </div>
+                                <div>
+                                    <h4 style="font-weight: bold; font-size: 1.125rem; color: #f87171;">Failed to Send Message</h4>
+                                    <p style="color: #f87171; font-size: 0.875rem; opacity: 0.8;">Please try again or contact me directly via email.</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -335,198 +481,6 @@
                 faSolid.classList.toggle('fa-xmark');
             });
         });
-
-        // ===== SCROLL ANIMATIONS =====
-        const observerOptions = { threshold: 0.1 };
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        // ===== LOAD PROJECTS =====
-        async function loadProjects() {
-            try {
-                const { data: projects, error } = await supabase
-                    .from('projects')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
-                if (error) throw error;
-
-                const grid = document.getElementById('projects-grid');
-                grid.innerHTML = '';
-
-                if (!projects || projects.length === 0) {
-                    grid.innerHTML = `
-                        <div class="col-span-full text-center py-10">
-                            <p class="text-color-text-dark">No projects yet. Check back soon!</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                projects.forEach(project => {
-                    const card = document.createElement('div');
-                    card.className = 'project-card fade-in';
-                    card.setAttribute('data-category', project.category || 'web');
-                    
-                    card.innerHTML = `
-                        <img src="${project.image_url || 'https://via.placeholder.com/400x250/1e293b/67e8f9?text=Project'}" 
-                             alt="${project.title}" 
-                             class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <div class="flex items-center gap-2 mb-2">
-                                <span class="text-xs font-semibold text-color-text-mary uppercase">${project.category || 'Web'}</span>
-                                ${project.featured ? '<span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded-full">Featured</span>' : ''}
-                            </div>
-                            <h3 class="text-xl font-bold mb-2 text-color-text-light">${project.title}</h3>
-                            <p class="text-color-text-dark text-sm mb-4 line-clamp-3">${project.description || ''}</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                ${(project.technologies || []).map(tech => 
-                                    `<span class="text-xs bg-color-primary/50 text-color-text-mary px-2 py-1 rounded-full">${tech}</span>`
-                                ).join('')}
-                            </div>
-                            <div class="flex gap-3">
-                                ${project.live_url ? `<a href="${project.live_url}" target="_blank" class="text-color-text-mary hover:underline text-sm">Live Demo</a>` : ''}
-                                ${project.github_url ? `<a href="${project.github_url}" target="_blank" class="text-color-text-mary hover:underline text-sm">GitHub</a>` : ''}
-                            </div>
-                        </div>
-                    `;
-                    
-                    grid.appendChild(card);
-                    observer.observe(card);
-                });
-            } catch (error) {
-                console.error('Error loading projects:', error);
-                document.getElementById('projects-grid').innerHTML = `
-                    <div class="col-span-full text-center py-10">
-                        <p class="text-red-400">Failed to load projects. Please try again later.</p>
-                    </div>
-                `;
-            }
-        }
-
-        // ===== LOAD BLOG POSTS =====
-        async function loadBlogPosts() {
-            try {
-                const { data: posts, error } = await supabase
-                    .from('blog_posts')
-                    .select('*')
-                    .eq('published', true)
-                    .order('created_at', { ascending: false })
-                    .limit(3);
-
-                if (error) throw error;
-
-                const grid = document.getElementById('blog-grid');
-                grid.innerHTML = '';
-
-                if (!posts || posts.length === 0) {
-                    grid.innerHTML = `
-                        <div class="col-span-full text-center py-10">
-                            <p class="text-color-text-dark">No blog posts yet. Check back soon!</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                posts.forEach(post => {
-                    const date = new Date(post.created_at);
-                    const formattedDate = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-                    
-                    const card = document.createElement('div');
-                    card.className = 'bg-color-primary/30 rounded-xl overflow-hidden border border-color-primary/30 hover:transform hover:scale-[1.02] transition-all duration-300 fade-in';
-                    
-                    card.innerHTML = `
-                        <img src="${post.image_url || 'https://via.placeholder.com/400x200/1e293b/67e8f9?text=Blog'}" 
-                             alt="${post.title}" 
-                             class="w-full h-48 object-cover">
-                        <div class="p-6">
-                            <div class="flex items-center gap-2 text-sm text-color-text-dark mb-2">
-                                <span>${formattedDate}</span>
-                                <span>•</span>
-                                <span>${post.read_time || '5 min read'}</span>
-                            </div>
-                            <h3 class="text-xl font-bold mb-2 hover:text-color-text-mary transition-colors cursor-pointer text-color-text-light">${post.title}</h3>
-                            <p class="text-color-text-dark text-sm mb-4 line-clamp-3">${post.excerpt || post.content?.substring(0, 150) + '...' || ''}</p>
-                            <a href="#" onclick="viewBlogPost('${post.id}')" class="text-color-text-mary hover:underline text-sm font-semibold">
-                                Read More <i class="fas fa-arrow-right ml-1"></i>
-                            </a>
-                        </div>
-                    `;
-                    
-                    grid.appendChild(card);
-                    observer.observe(card);
-                });
-            } catch (error) {
-                console.error('Error loading blog posts:', error);
-                document.getElementById('blog-grid').innerHTML = `
-                    <div class="col-span-full text-center py-10">
-                        <p class="text-red-400">Failed to load blog posts. Please try again later.</p>
-                    </div>
-                `;
-            }
-        }
-
-        // ===== LOAD SKILLS =====
-        async function loadSkills() {
-            try {
-                const { data: skills, error } = await supabase
-                    .from('skills')
-                    .select('*')
-                    .order('order', { ascending: true });
-
-                if (error) throw error;
-
-                const container = document.getElementById('skills-container');
-                container.innerHTML = '';
-
-                if (!skills || skills.length === 0) {
-                    const fallbackSkills = ['Laravel', 'React', 'TailwindCSS', 'JavaScript', 'PHP', 'React Native', 'Node.js', 'MySQL', 'PostgreSQL', 'AWS'];
-                    fallbackSkills.forEach(skill => {
-                        const tag = document.createElement('span');
-                        tag.className = 'skill-tag';
-                        tag.textContent = skill;
-                        container.appendChild(tag);
-                    });
-                    return;
-                }
-
-                skills.forEach(skill => {
-                    const tag = document.createElement('span');
-                    tag.className = 'skill-tag';
-                    tag.textContent = skill.name;
-                    container.appendChild(tag);
-                });
-            } catch (error) {
-                console.error('Error loading skills:', error);
-            }
-        }
-
-        // ===== FILTER PROJECTS =====
-        function filterProjects(category) {
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('bg-color-text-mary', 'text-color-primary');
-                btn.classList.add('bg-transparent', 'text-color-text-mary');
-                if (btn.dataset.filter === category) {
-                    btn.classList.add('bg-color-text-mary', 'text-color-primary');
-                    btn.classList.remove('bg-transparent', 'text-color-text-mary');
-                }
-            });
-
-            document.querySelectorAll('.project-card').forEach(project => {
-                if (category === 'all' || project.dataset.category === category) {
-                    project.style.display = 'block';
-                } else {
-                    project.style.display = 'none';
-                }
-            });
-        }
 
         // ===== CONTACT FORM =====
         async function handleContact(event) {
@@ -636,9 +590,149 @@
             }
         }
 
-        function viewBlogPost(postId) {
-            document.getElementById('blog').scrollIntoView({ behavior: 'smooth' });
-            alert('Blog post detail view coming soon!');
+        // ===== LOAD FUNCTIONS =====
+        async function loadProjects() {
+            try {
+                const { data: projects, error } = await supabase
+                    .from('projects')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                const grid = document.getElementById('projects-grid');
+                grid.innerHTML = '';
+
+                if (!projects || projects.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full text-center py-10">
+                            <p class="text-color-text-dark">No projects yet. Check back soon!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                projects.forEach(project => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-color-primary/30 rounded-xl overflow-hidden border border-color-primary/30 transition-all duration-300 hover:transform hover:translate-y-[-10px] hover:shadow-2xl';
+                    
+                    card.innerHTML = `
+                        <img src="${project.image_url || 'https://via.placeholder.com/400x250/1e293b/67e8f9?text=Project'}" 
+                             alt="${project.title}" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-semibold text-color-text-mary uppercase">${project.category || 'Web'}</span>
+                                ${project.featured ? '<span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded-full">Featured</span>' : ''}
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 text-color-text-light">${project.title}</h3>
+                            <p class="text-color-text-dark text-sm mb-4">${project.description || ''}</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${(project.technologies || []).map(tech => 
+                                    `<span class="text-xs bg-color-primary/50 text-color-text-mary px-2 py-1 rounded-full">${tech}</span>`
+                                ).join('')}
+                            </div>
+                            <div class="flex gap-3">
+                                ${project.live_url ? `<a href="${project.live_url}" target="_blank" class="text-color-text-mary hover:underline text-sm">Live Demo</a>` : ''}
+                                ${project.github_url ? `<a href="${project.github_url}" target="_blank" class="text-color-text-mary hover:underline text-sm">GitHub</a>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading projects:', error);
+            }
+        }
+
+        async function loadBlogPosts() {
+            try {
+                const { data: posts, error } = await supabase
+                    .from('blog_posts')
+                    .select('*')
+                    .eq('published', true)
+                    .order('created_at', { ascending: false })
+                    .limit(3);
+
+                if (error) throw error;
+
+                const grid = document.getElementById('blog-grid');
+                grid.innerHTML = '';
+
+                if (!posts || posts.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full text-center py-10">
+                            <p class="text-color-text-dark">No blog posts yet. Check back soon!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                posts.forEach(post => {
+                    const date = new Date(post.created_at);
+                    const formattedDate = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    
+                    const card = document.createElement('div');
+                    card.className = 'bg-color-primary/30 rounded-xl overflow-hidden border border-color-primary/30 hover:transform hover:scale-[1.02] transition-all duration-300';
+                    
+                    card.innerHTML = `
+                        <img src="${post.image_url || 'https://via.placeholder.com/400x200/1e293b/67e8f9?text=Blog'}" 
+                             alt="${post.title}" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-sm text-color-text-dark mb-2">
+                                <span>${formattedDate}</span>
+                                <span>•</span>
+                                <span>${post.read_time || '5 min read'}</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 hover:text-color-text-mary transition-colors cursor-pointer text-color-text-light">${post.title}</h3>
+                            <p class="text-color-text-dark text-sm mb-4">${post.excerpt || post.content?.substring(0, 150) + '...' || ''}</p>
+                            <a href="#" onclick="alert('Blog post detail coming soon!')" class="text-color-text-mary hover:underline text-sm font-semibold">
+                                Read More <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    `;
+                    
+                    grid.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Error loading blog posts:', error);
+            }
+        }
+
+        async function loadSkills() {
+            try {
+                const { data: skills, error } = await supabase
+                    .from('skills')
+                    .select('*')
+                    .order('order', { ascending: true });
+
+                if (error) throw error;
+
+                const container = document.getElementById('skills-container');
+                container.innerHTML = '';
+
+                if (!skills || skills.length === 0) {
+                    const fallbackSkills = ['Laravel', 'React', 'TailwindCSS', 'JavaScript', 'PHP', 'React Native', 'Node.js', 'MySQL', 'PostgreSQL', 'AWS'];
+                    fallbackSkills.forEach(skill => {
+                        const tag = document.createElement('span');
+                        tag.className = 'bg-color-primary/50 text-color-text-mary px-4 py-2 rounded-full text-sm border border-color-primary/30';
+                        tag.textContent = skill;
+                        container.appendChild(tag);
+                    });
+                    return;
+                }
+
+                skills.forEach(skill => {
+                    const tag = document.createElement('span');
+                    tag.className = 'bg-color-primary/50 text-color-text-mary px-4 py-2 rounded-full text-sm border border-color-primary/30';
+                    tag.textContent = skill.name;
+                    container.appendChild(tag);
+                });
+            } catch (error) {
+                console.error('Error loading skills:', error);
+            }
         }
 
         // ===== INIT =====
@@ -646,6 +740,14 @@
             loadProjects();
             loadBlogPosts();
             loadSkills();
+            
+            // Force contact section to be visible
+            const contactSection = document.getElementById('contactMe');
+            if (contactSection) {
+                contactSection.style.display = 'block';
+                contactSection.style.visibility = 'visible';
+                contactSection.style.opacity = '1';
+            }
         });
 
         console.log('%c🚀 ArmaX Developer Portfolio', 'font-size: 20px; font-weight: bold; color: #67e8f9;');
