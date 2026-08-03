@@ -519,38 +519,66 @@
             const form = document.getElementById('contact-form');
             const successDiv = document.getElementById('form-success');
             const errorDiv = document.getElementById('form-error');
+            const submitBtn = form.querySelector('.btn-submit');
+            const originalText = submitBtn.innerHTML;
             
+            // Hide previous messages
             successDiv.style.display = 'none';
             errorDiv.style.display = 'none';
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
             
             const formData = new FormData(form);
             const data = Object.fromEntries(formData.entries());
             
             try {
-                const { error } = await supabase
+                // Save to Supabase
+                const { error: dbError } = await supabase
                     .from('contacts')
                     .insert([{
                         full_name: data.full_name,
                         email: data.email,
                         phone: data.phone || null,
                         subject: data.subject,
-                        message: data.message
+                        message: data.message,
+                        status: 'new'
                     }]);
 
-                if (error) throw error;
+                if (dbError) throw dbError;
 
+                // Send email notification (using any of the above methods)
+                try {
+                    await sendEmail(data);
+                } catch (emailError) {
+                    console.warn('Email notification failed:', emailError);
+                    // Don't fail the whole process if email fails
+                }
+
+                // Success!
                 successDiv.style.display = 'block';
                 form.reset();
                 
+                // Smooth scroll to success message
+                successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Hide success after 8 seconds
                 setTimeout(() => {
                     successDiv.style.display = 'none';
-                }, 5000);
+                }, 8000);
+                
             } catch (error) {
-                console.error('Error sending message:', error);
+                console.error('Error:', error);
                 errorDiv.style.display = 'block';
+                
                 setTimeout(() => {
                     errorDiv.style.display = 'none';
-                }, 5000);
+                }, 8000);
+            } finally {
+                // Restore button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
             }
         }
 
