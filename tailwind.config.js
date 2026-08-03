@@ -1,17 +1,16 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["./*.{html,js}"],
+  content: ["./*.html", "./*.js", "./**/*.html", "./**/*.js"],
   theme: {
     extend: {
       colors: {
-        "color-primary": '#1e293b',          // Primary color
-        //"color-primary-dark": '#0b1120',  // Primary dark
-        "color-primary-light": '#334155', // Primary light
-        "color-secondary": '#2563eb',       // Secondary accent
-        "color-background": '#0f172a',      // Background
+        "color-primary": '#1e293b',
+        "color-primary-light": '#334155',
+        "color-secondary": '#2563eb',
+        "color-background": '#0f172a',
         "color-text-mary": '#67e8f9',
         "color-text-dark": "#94A3B8",
-        "color-text-light": "#fff",
+        "color-text-light": "#ffffff",
       }
     },
     container: {
@@ -24,4 +23,3 @@ module.exports = {
   },
   plugins: [],
 }
-

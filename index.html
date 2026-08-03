@@ -1,19 +1,28 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>armstone developer</title>
+    <title>ArmaX Developer | Armstone Kahura</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
-<body class="bg-color-background text-color-text-light tracking-wider">
-    <header>
+<body>
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-color-background/90 backdrop-blur-sm border-b border-color-primary/30">
         <nav class="container flex justify-between items-center">
-            <div class="py-5 text-color-text-mary font-bold text-3xl">
-                <a href="#home">
-                    <span class="text-color-text-light">armar</span>X:
-                </a>
+            <div class="flex items-center">
+                <div class="w-10">
+                    <a href="#home">
+                        <img class="h-12" src="img/Logo_v2.png" alt="armarx logo">
+                    </a>
+                </div>
+                <div class="pl-3 py-5 text-color-text-mary font-bold text-3xl">
+                    <a href="#home">
+                        <span class="text-color-text-light">Arma</span>X:
+                    </a>
+                </div>
             </div>
             <div>
                 <ul class="hidden lg:flex items-center space-x-6">
@@ -22,155 +31,625 @@
                     <li><a href="#blog" class="hover:text-color-text-mary hover:underline ease-in duration-200">Blog</a></li>
                     <li><a href="#aboutMe" class="hover:text-color-text-mary hover:underline ease-in duration-200">AboutMe</a></li>
                     <li><a href="#contactMe" class="hover:text-color-text-mary hover:underline ease-in duration-200">ContactMe</a></li>
+                    <li><button onclick="downloadCV()" class="bg-color-text-mary text-color-primary px-4 py-2 rounded-md font-bold hover:opacity-80 transition-all duration-200">
+                        <i class="fas fa-download mr-2"></i>Download CV
+                    </button></li>
                 </ul>
             </div>
 
-            <!-- Mobile Screen-->
-             <div id="hamburger" class="lg:hidden cursor-pointer z-50">
-                <i class="fa-solid fa-bars"></i>
-             </div>
+            <!-- Mobile Menu -->
+            <div id="hamburger" class="lg:hidden cursor-pointer z-50">
+                <i class="fa-solid fa-bars text-color-text-light"></i>
+            </div>
 
-             <div id="menu" class="hidden bg-color-background h-[100vh] absolute inset-0">
+            <div id="menu" class="hidden bg-color-background h-[100vh] absolute inset-0">
                 <ul class="h-full grid place-items-center py-20">
-                    <li><a id="hLink" href="#home" class="hover:text-color-text-mary hover:underline ease-in duration-200">Home</a></li>
-                    <li><a id="hLink" href="#portfolio" class="hover:text-color-text-mary hover:underline ease-in duration-200">Portfolio</a></li>
-                    <li><a id="hLink" href="#blog" class="hover:text-color-text-mary hover:underline ease-in duration-200">Blog</a></li>
-                    <li><a id="hLink" href="#aboutMe" class="hover:text-color-text-mary hover:underline ease-in duration-200">AboutMe</a></li>
-                    <li><a id="hLink" href="#contactMe" class="hover:text-color-text-mary hover:underline ease-in duration-200">ContactMe</a></li>
+                    <li><a id="hLink" href="#home" class="hover:text-color-text-mary hover:underline ease-in duration-200 text-2xl">Home</a></li>
+                    <li><a id="hLink" href="#portfolio" class="hover:text-color-text-mary hover:underline ease-in duration-200 text-2xl">Portfolio</a></li>
+                    <li><a id="hLink" href="#blog" class="hover:text-color-text-mary hover:underline ease-in duration-200 text-2xl">Blog</a></li>
+                    <li><a id="hLink" href="#aboutMe" class="hover:text-color-text-mary hover:underline ease-in duration-200 text-2xl">AboutMe</a></li>
+                    <li><a id="hLink" href="#contactMe" class="hover:text-color-text-mary hover:underline ease-in duration-200 text-2xl">ContactMe</a></li>
+                    <li><button onclick="downloadCV()" class="bg-color-text-mary text-color-primary px-6 py-2 rounded-md font-bold hover:opacity-80 transition-all duration-200 text-lg">
+                        <i class="fas fa-download mr-2"></i>Download CV
+                    </button></li>
                 </ul>
-             </div>
+            </div>
         </nav>
     </header>
-    
 
-    <main>
-        <section id="home" class="relative">
+    <main class="pt-20">
+        <!-- Home Section -->
+        <section id="home" class="relative min-h-screen flex items-center">
             <div class="w-80 h-80 bg-color-secondary absolute top-0 -left-5 -z-10 blur-2xl opacity-30 overflow-hidden rounded-full"></div>
             <div class="w-80 h-80 bg-color-text-mary absolute bottom-10 right-0 -z-10 blur-2xl opacity-30 overflow-hidden rounded-full"></div>
 
             <div class="container py-20">
                 <div class="flex flex-col items-center z-20 md:flex-row">
                     <div class="text-center mb-12 md:text-left md:w-1/2 md:pr-10">
-                        <h1 class="text-3xl md:text-4xl font-bold leading-snug mb-4">
+                        <h1 class="text-3xl md:text-5xl font-bold leading-snug mb-4 text-color-text-light">
                             <span class="text-color-text-mary">Hi, </span>
-                            I'm Armstone Kahura.
+                            I'm Armstone <span class="text-color-text-mary">Kahura</span>.
                         </h1>
-                        <p class="leading-relaxed mb-10">I am a Software Developer & Tech Enthusiast with a passion for web and mobile app development.
-                            With experience in Laravel, TailwindCSS, and modern technologies, I build functional and beautiful digital solutions.
-                        </p>
+                        <p class="leading-relaxed mb-6 text-lg text-color-text-dark">I am a Software Developer & Tech Enthusiast with a passion for web and mobile app development.</p>
+                        <p class="leading-relaxed mb-10 text-color-text-dark">With experience in Laravel, TailwindCSS, and modern technologies, I build functional and beautiful digital solutions.</p>
+                        
+                        <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+                            <a href="#portfolio" class="btn-primary">
+                                <i class="fas fa-code mr-2"></i>View My Work
+                            </a>
+                            <a href="#contactMe" class="btn-secondary">
+                                <i class="fas fa-envelope mr-2"></i>Contact Me
+                            </a>
+                        </div>
                     </div>
 
-                    <div class="md:w-1/2">
-                        <img class="size-[50vh] rounded-full border border-s-color-text-mary" src="./img/armstonepassport.png" alt="">
+                    <div class="md:w-1/2 flex justify-center">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-color-text-mary rounded-full blur-2xl opacity-20 animate-pulse"></div>
+                            <img class="w-[50vh] h-[50vh] rounded-full border-4 border-color-text-mary object-cover relative z-10" src="./img/armstonepassport.png" alt="Armstone Kahura">
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="portfolio" class="bg-color-background">
-            <div class="container py-20">
-                <div>
-                    <!-- <h4>My Portfolio</h4>
-                    <h1>gsf</h1> -->
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-20 bg-color-primary/20">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <h4 class="text-color-text-mary font-semibold text-sm uppercase tracking-wider">My Portfolio</h4>
+                    <h2 class="section-title">Featured <span class="text-color-text-mary">Projects</span></h2>
+                    <p class="text-color-text-dark mt-4 max-w-2xl mx-auto">Here are some of the projects I've worked on. Each project showcases my skills and dedication to quality.</p>
+                </div>
+
+                <!-- Project Filters -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button onclick="filterProjects('all')" class="filter-btn bg-color-text-mary text-color-primary px-6 py-2 rounded-full font-semibold hover:opacity-80 transition-all duration-200" data-filter="all">
+                        All
+                    </button>
+                    <button onclick="filterProjects('web')" class="filter-btn bg-transparent border border-color-text-mary text-color-text-mary px-6 py-2 rounded-full font-semibold hover:bg-color-text-mary hover:text-color-primary transition-all duration-200" data-filter="web">
+                        Web Apps
+                    </button>
+                    <button onclick="filterProjects('mobile')" class="filter-btn bg-transparent border border-color-text-mary text-color-text-mary px-6 py-2 rounded-full font-semibold hover:bg-color-text-mary hover:text-color-primary transition-all duration-200" data-filter="mobile">
+                        Mobile Apps
+                    </button>
+                    <button onclick="filterProjects('backend')" class="filter-btn bg-transparent border border-color-text-mary text-color-text-mary px-6 py-2 rounded-full font-semibold hover:bg-color-text-mary hover:text-color-primary transition-all duration-200" data-filter="backend">
+                        Backend
+                    </button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="col-span-full text-center py-10">
+                        <div class="loading-spinner"></div>
+                        <p class="mt-4 text-color-text-dark">Loading projects...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog" class="py-20">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <h4 class="text-color-text-mary font-semibold text-sm uppercase tracking-wider">My Blog</h4>
+                    <h2 class="section-title">Latest <span class="text-color-text-mary">Articles</span></h2>
+                    <p class="text-color-text-dark mt-4 max-w-2xl mx-auto">Sharing knowledge and insights about software development, technology, and more.</p>
+                </div>
+
+                <div id="blog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="col-span-full text-center py-10">
+                        <div class="loading-spinner"></div>
+                        <p class="mt-4 text-color-text-dark">Loading blog posts...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="aboutMe" class="py-20 bg-color-primary/20">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <h4 class="text-color-text-mary font-semibold text-sm uppercase tracking-wider">About Me</h4>
+                    <h2 class="section-title">Who <span class="text-color-text-mary">I Am</span></h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <img class="rounded-2xl shadow-2xl border border-color-primary/30" src="./img/armstonepassport.png" alt="About Armstone">
+                    </div>
+                    <div class="fade-in">
+                        <h3 class="text-3xl font-bold mb-4 text-color-text-light">I'm <span class="text-color-text-mary">Armstone Kahura</span></h3>
+                        <p class="text-color-text-dark leading-relaxed mb-6">
+                            A passionate Software Developer with expertise in building web and mobile applications. 
+                            I love creating digital solutions that make a difference and help businesses grow.
+                        </p>
+                        <p class="text-color-text-dark leading-relaxed mb-8">
+                            With a strong foundation in modern technologies like Laravel, React Native, and Cloud Computing,
+                            I deliver high-quality, scalable, and maintainable software solutions.
+                        </p>
+
+                        <div class="mb-8">
+                            <h4 class="font-bold text-lg mb-3 text-color-text-light">Tech Stack</h4>
+                            <div class="flex flex-wrap gap-2" id="skills-container">
+                                <div class="text-color-text-dark">Loading skills...</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#contactMe" class="btn-primary">
+                                <i class="fas fa-paper-plane mr-2"></i>Hire Me
+                            </a>
+                            <button onclick="downloadCV()" class="btn-secondary">
+                                <i class="fas fa-file-pdf mr-2"></i>Download CV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contactMe" class="py-20">
+            <div class="container">
+                <div class="text-center mb-12">
+                    <h4 class="text-color-text-mary font-semibold text-sm uppercase tracking-wider">Get In Touch</h4>
+                    <h2 class="section-title">Contact <span class="text-color-text-mary">Me</span></h2>
+                    <p class="text-color-text-dark mt-4 max-w-2xl mx-auto">Have a project in mind? Let's work together and create something amazing.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4 p-4 rounded-lg bg-color-primary/30 border border-color-primary/30">
+                                <div class="w-12 h-12 bg-color-text-mary/20 rounded-full flex items-center justify-center text-color-text-mary text-xl flex-shrink-0">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-color-text-light">Email</h4>
+                                    <p class="text-color-text-dark">armstone.kahura@example.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 rounded-lg bg-color-primary/30 border border-color-primary/30">
+                                <div class="w-12 h-12 bg-color-text-mary/20 rounded-full flex items-center justify-center text-color-text-mary text-xl flex-shrink-0">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-color-text-light">Phone</h4>
+                                    <p class="text-color-text-dark">+254 700 000 000</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 rounded-lg bg-color-primary/30 border border-color-primary/30">
+                                <div class="w-12 h-12 bg-color-text-mary/20 rounded-full flex items-center justify-center text-color-text-mary text-xl flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-color-text-light">Location</h4>
+                                    <p class="text-color-text-dark">Nairobi, Kenya</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fade-in">
+                        <form id="contact-form" class="space-y-4" onsubmit="handleContact(event)">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <input type="text" name="full_name" placeholder="Full Name" required class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
+                                <input type="email" name="email" placeholder="Email Address" required class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <input type="tel" name="phone" placeholder="Phone Number" class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
+                                <input type="text" name="subject" placeholder="Subject" required class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
+                            </div>
+                            <textarea name="message" rows="5" placeholder="Your Message" required class="w-full bg-color-primary/50 border border-color-primary/30 rounded-lg px-4 py-3 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark resize-none"></textarea>
+                            <button type="submit" class="w-full bg-color-text-mary text-color-primary px-8 py-3 rounded-lg font-bold hover:opacity-80 transition-all duration-200">
+                                <i class="fas fa-paper-plane mr-2"></i>Send Message
+                            </button>
+                        </form>
+                        <div id="form-success" style="display: none;" class="mt-4 p-4 bg-green-500/20 border border-green-500 rounded-lg text-green-400">
+                            <i class="fas fa-check-circle mr-2"></i> Message sent successfully!
+                        </div>
+                        <div id="form-error" style="display: none;" class="mt-4 p-4 bg-red-500/20 border border-red-500 rounded-lg text-red-400">
+                            <i class="fas fa-exclamation-circle mr-2"></i> Failed to send message. Please try again.
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="bg-color-primary/50 border-t border-color-primary/30">
+        <div class="container py-12">
+            <div class="grid gap-10 md:grid-cols-3">
+                <div class="space-y-3">
+                    <h4 class="font-mono font-bold text-lg text-color-text-mary">Follow Me</h4>
+                    <div class="flex flex-col space-y-2">
+                        <a href="https://github.com/armstonekahura" target="_blank" class="text-color-text-light hover:text-color-text-mary transition-colors">
+                            <i class="fa-brands fa-github w-6"></i> GitHub
+                        </a>
+                        <a href="#" class="text-color-text-light hover:text-color-text-mary transition-colors">
+                            <i class="fa-brands fa-linkedin w-6"></i> LinkedIn
+                        </a>
+                        <a href="#" class="text-color-text-light hover:text-color-text-mary transition-colors">
+                            <i class="fa-brands fa-twitter w-6"></i> Twitter/X
+                        </a>
+                        <a href="#" class="text-color-text-light hover:text-color-text-mary transition-colors">
+                            <i class="fa-brands fa-youtube w-6"></i> YouTube
+                        </a>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-mono font-bold text-lg text-color-text-mary">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-color-text-light hover:text-color-text-mary transition-colors">Home</a></li>
+                        <li><a href="#portfolio" class="text-color-text-light hover:text-color-text-mary transition-colors">Portfolio</a></li>
+                        <li><a href="#blog" class="text-color-text-light hover:text-color-text-mary transition-colors">Blog</a></li>
+                        <li><a href="#aboutMe" class="text-color-text-light hover:text-color-text-mary transition-colors">About Me</a></li>
+                        <li><a href="#contactMe" class="text-color-text-light hover:text-color-text-mary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="font-mono font-bold text-lg text-color-text-mary">Newsletter</h4>
+                    <p class="text-color-text-dark leading-relaxed">Subscribe to get updates on my latest projects and blog posts.</p>
+                    <div class="flex">
+                        <input type="email" id="newsletter-email" placeholder="Your Email" class="flex-1 bg-color-primary/50 border border-color-primary/30 rounded-l-lg px-4 py-2 focus:outline-none focus:border-color-text-mary transition-colors text-color-text-light placeholder-color-text-dark">
+                        <button onclick="subscribeNewsletter()" class="bg-color-text-mary text-color-primary px-4 py-2 rounded-r-lg hover:opacity-80 transition-all duration-200">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div id="newsletter-message" class="text-sm"></div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-color-primary/30 text-center text-color-text-dark">
+                <p>&copy; 2024 <span class="text-color-text-mary">Armstone Kahura</span> | ArmaX ICTs</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
-
-
-
     <script>
-        //mobile menu
+        // ===== SUPABASE =====
+        const SUPABASE_URL = 'https://xvoszarnmifdwqgkazsr.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh2b3N6YXJubWlmZHdxZ2thenNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3OTgyODEsImV4cCI6MjA5MjM3NDI4MX0.BFY0_ff_C-gJ7HFMqP835npZQ1PZ3Fo1E5soJlvqU6M';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ===== MOBILE MENU =====
         const hamburger = document.querySelector('#hamburger');
         const menu = document.querySelector('#menu');
-        const hLink = document.querySelector('#hLink');
+        const hLinks = document.querySelectorAll('#hLink');
         const faSolid = document.querySelector(".fa-solid");
 
         hamburger.addEventListener("click", () => {
             menu.classList.toggle('hidden');
             faSolid.classList.toggle('fa-xmark');
-        })
+        });
         
-        hLink.forEach(link => {
+        hLinks.forEach(link => {
             link.addEventListener('click', () => {
                 menu.classList.toggle('hidden');
                 faSolid.classList.toggle('fa-xmark');
-            })
-        })
+            });
+        });
 
+        // ===== SCROLL ANIMATIONS =====
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ===== LOAD PROJECTS =====
+        async function loadProjects() {
+            try {
+                const { data: projects, error } = await supabase
+                    .from('projects')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                const grid = document.getElementById('projects-grid');
+                grid.innerHTML = '';
+
+                if (!projects || projects.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full text-center py-10">
+                            <p class="text-color-text-dark">No projects yet. Check back soon!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                projects.forEach(project => {
+                    const card = document.createElement('div');
+                    card.className = 'project-card fade-in';
+                    card.setAttribute('data-category', project.category || 'web');
+                    
+                    card.innerHTML = `
+                        <img src="${project.image_url || 'https://via.placeholder.com/400x250/1e293b/67e8f9?text=Project'}" 
+                             alt="${project.title}" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-xs font-semibold text-color-text-mary uppercase">${project.category || 'Web'}</span>
+                                ${project.featured ? '<span class="text-xs bg-yellow-500/20 text-yellow-400 px-2 py-1 rounded-full">Featured</span>' : ''}
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 text-color-text-light">${project.title}</h3>
+                            <p class="text-color-text-dark text-sm mb-4 line-clamp-3">${project.description || ''}</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${(project.technologies || []).map(tech => 
+                                    `<span class="text-xs bg-color-primary/50 text-color-text-mary px-2 py-1 rounded-full">${tech}</span>`
+                                ).join('')}
+                            </div>
+                            <div class="flex gap-3">
+                                ${project.live_url ? `<a href="${project.live_url}" target="_blank" class="text-color-text-mary hover:underline text-sm">Live Demo</a>` : ''}
+                                ${project.github_url ? `<a href="${project.github_url}" target="_blank" class="text-color-text-mary hover:underline text-sm">GitHub</a>` : ''}
+                            </div>
+                        </div>
+                    `;
+                    
+                    grid.appendChild(card);
+                    observer.observe(card);
+                });
+            } catch (error) {
+                console.error('Error loading projects:', error);
+                document.getElementById('projects-grid').innerHTML = `
+                    <div class="col-span-full text-center py-10">
+                        <p class="text-red-400">Failed to load projects. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // ===== LOAD BLOG POSTS =====
+        async function loadBlogPosts() {
+            try {
+                const { data: posts, error } = await supabase
+                    .from('blog_posts')
+                    .select('*')
+                    .eq('published', true)
+                    .order('created_at', { ascending: false })
+                    .limit(3);
+
+                if (error) throw error;
+
+                const grid = document.getElementById('blog-grid');
+                grid.innerHTML = '';
+
+                if (!posts || posts.length === 0) {
+                    grid.innerHTML = `
+                        <div class="col-span-full text-center py-10">
+                            <p class="text-color-text-dark">No blog posts yet. Check back soon!</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                posts.forEach(post => {
+                    const date = new Date(post.created_at);
+                    const formattedDate = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                    
+                    const card = document.createElement('div');
+                    card.className = 'bg-color-primary/30 rounded-xl overflow-hidden border border-color-primary/30 hover:transform hover:scale-[1.02] transition-all duration-300 fade-in';
+                    
+                    card.innerHTML = `
+                        <img src="${post.image_url || 'https://via.placeholder.com/400x200/1e293b/67e8f9?text=Blog'}" 
+                             alt="${post.title}" 
+                             class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-sm text-color-text-dark mb-2">
+                                <span>${formattedDate}</span>
+                                <span>•</span>
+                                <span>${post.read_time || '5 min read'}</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2 hover:text-color-text-mary transition-colors cursor-pointer text-color-text-light">${post.title}</h3>
+                            <p class="text-color-text-dark text-sm mb-4 line-clamp-3">${post.excerpt || post.content?.substring(0, 150) + '...' || ''}</p>
+                            <a href="#" onclick="viewBlogPost('${post.id}')" class="text-color-text-mary hover:underline text-sm font-semibold">
+                                Read More <i class="fas fa-arrow-right ml-1"></i>
+                            </a>
+                        </div>
+                    `;
+                    
+                    grid.appendChild(card);
+                    observer.observe(card);
+                });
+            } catch (error) {
+                console.error('Error loading blog posts:', error);
+                document.getElementById('blog-grid').innerHTML = `
+                    <div class="col-span-full text-center py-10">
+                        <p class="text-red-400">Failed to load blog posts. Please try again later.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // ===== LOAD SKILLS =====
+        async function loadSkills() {
+            try {
+                const { data: skills, error } = await supabase
+                    .from('skills')
+                    .select('*')
+                    .order('order', { ascending: true });
+
+                if (error) throw error;
+
+                const container = document.getElementById('skills-container');
+                container.innerHTML = '';
+
+                if (!skills || skills.length === 0) {
+                    const fallbackSkills = ['Laravel', 'React', 'TailwindCSS', 'JavaScript', 'PHP', 'React Native', 'Node.js', 'MySQL', 'PostgreSQL', 'AWS'];
+                    fallbackSkills.forEach(skill => {
+                        const tag = document.createElement('span');
+                        tag.className = 'skill-tag';
+                        tag.textContent = skill;
+                        container.appendChild(tag);
+                    });
+                    return;
+                }
+
+                skills.forEach(skill => {
+                    const tag = document.createElement('span');
+                    tag.className = 'skill-tag';
+                    tag.textContent = skill.name;
+                    container.appendChild(tag);
+                });
+            } catch (error) {
+                console.error('Error loading skills:', error);
+            }
+        }
+
+        // ===== FILTER PROJECTS =====
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-color-text-mary', 'text-color-primary');
+                btn.classList.add('bg-transparent', 'text-color-text-mary');
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-color-text-mary', 'text-color-primary');
+                    btn.classList.remove('bg-transparent', 'text-color-text-mary');
+                }
+            });
+
+            document.querySelectorAll('.project-card').forEach(project => {
+                if (category === 'all' || project.dataset.category === category) {
+                    project.style.display = 'block';
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+        }
+
+        // ===== CONTACT FORM =====
+        async function handleContact(event) {
+            event.preventDefault();
+            
+            const form = document.getElementById('contact-form');
+            const successDiv = document.getElementById('form-success');
+            const errorDiv = document.getElementById('form-error');
+            
+            successDiv.style.display = 'none';
+            errorDiv.style.display = 'none';
+            
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+            
+            try {
+                const { error } = await supabase
+                    .from('contacts')
+                    .insert([{
+                        full_name: data.full_name,
+                        email: data.email,
+                        phone: data.phone || null,
+                        subject: data.subject,
+                        message: data.message
+                    }]);
+
+                if (error) throw error;
+
+                successDiv.style.display = 'block';
+                form.reset();
+                
+                setTimeout(() => {
+                    successDiv.style.display = 'none';
+                }, 5000);
+            } catch (error) {
+                console.error('Error sending message:', error);
+                errorDiv.style.display = 'block';
+                setTimeout(() => {
+                    errorDiv.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // ===== DOWNLOAD CV =====
+        async function downloadCV() {
+            try {
+                const { data, error } = await supabase
+                    .storage
+                    .from('cv')
+                    .download('Armstone_Kahura_CV.pdf');
+
+                if (error) throw error;
+
+                const url = URL.createObjectURL(data);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'Armstone_Kahura_CV.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Error downloading CV:', error);
+                alert('CV download failed. Please try again later.');
+            }
+        }
+
+        // ===== NEWSLETTER =====
+        async function subscribeNewsletter() {
+            const emailInput = document.getElementById('newsletter-email');
+            const messageDiv = document.getElementById('newsletter-message');
+            const email = emailInput.value.trim();
+            
+            if (!email) {
+                messageDiv.innerHTML = '<span class="text-red-400">Please enter your email address.</span>';
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                messageDiv.innerHTML = '<span class="text-red-400">Please enter a valid email address.</span>';
+                return;
+            }
+            
+            try {
+                const { error } = await supabase
+                    .from('newsletter')
+                    .insert([{ email }]);
+
+                if (error) {
+                    if (error.code === '23505') {
+                        messageDiv.innerHTML = '<span class="text-yellow-400">You are already subscribed!</span>';
+                    } else {
+                        throw error;
+                    }
+                    return;
+                }
+
+                messageDiv.innerHTML = '<span class="text-green-400">✅ Subscribed successfully! Thank you.</span>';
+                emailInput.value = '';
+                
+                setTimeout(() => {
+                    messageDiv.innerHTML = '';
+                }, 5000);
+            } catch (error) {
+                console.error('Error subscribing:', error);
+                messageDiv.innerHTML = '<span class="text-red-400">Failed to subscribe. Please try again.</span>';
+            }
+        }
+
+        function viewBlogPost(postId) {
+            document.getElementById('blog').scrollIntoView({ behavior: 'smooth' });
+            alert('Blog post detail view coming soon!');
+        }
+
+        // ===== INIT =====
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProjects();
+            loadBlogPosts();
+            loadSkills();
+        });
+
+        console.log('%c🚀 ArmaX Developer Portfolio', 'font-size: 20px; font-weight: bold; color: #67e8f9;');
+        console.log('%c👨‍💻 Built with love by Armstone Kahura', 'font-size: 14px; color: #94A3B8;');
     </script>
-    <footer>
-    <div class="bg-color-primary ">
-        <div class="container max-w-screen-lg mx-auto px-4 md:px-8 py-6 ">
-            <div class="grid gap-10 md:grid-cols-3 pb-2">
-                <div class="space-y-3 items-center">
-                    <h4 class="font-mono font-bold text-lg">Follow Me:</h4>
-
-                    <div class="flex flex-col space-y-3">
-                        <i class="fa-brands fa-github cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Github</a></i>
-                        <i class="fa-brands fa-facebook-f cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Facebook</a></i>
-                        <i class="fa-brands fa-twitter cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Twitter</a></i>
-                        <i class="fa-brands fa-instagram cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Instagram</a></i>
-                        <i class="fa-brands fa-youtube cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Youtube</a></i>
-                    </div>
-                </div>
-
-                <div class="flex gap-4">
-                    <div class="flex justify-between md:justify-around font-mono">
-                        <div class="space-y-3">
-                            <h4 class="font-bold text-lg">Quick Links</h4>
-                            <ul class="space-y-2">
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Home</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Blog</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Portfolio</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">AboutMe</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">ContactMe</a></li>
-                            </ul>
-                        </div>
-
-                    </div>
-                    <div class="flex justify-between md:justify-around font-mono">
-                        <div class="space-y-3">
-                            <h4 class="font-bold text-lg">:</h4>
-                            <ul class="space-y-2">
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Github</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Testimonials</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Terms & Conditions</a></li>
-                                <li><button class="bg-color-text-mary text-color-primary px-9 py-1 rounded-md capitalize font-bold hover:opacity-80 ease-in duration-200">Register</button></li>
-                                <li><button class="bg-color-text-mary text-color-primary px-12 py-1 rounded-md capitalize font-bold hover:opacity-80 ease-in duration-200">Login</button></li>
-                            </ul>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="space-y-3 font-mono">
-                    <h4 class="font-bold text-lg">News Panel</h4>
-                    <p class="leading-relaxed">Subscribe With Email To Be Informed On My Latest Projects And Blogs</p>
-                    <div class="flex items-center">
-                        <input type="text" class="w-3/4 text-color-text-dark bg-white p-2 lg:p-rounded-1-md focus:outline-none" placeholder="Enter Your Email">
-                        <button type="submit" class="bg-color-text-mary text-color-background px-4 py-2 lg:px-5 lg:py-3 rounded-r-md hover:opacity-90">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </div>
-
-
-                </div>
-
-
-
-            </div>
-        </div>
-
-
-        <div class="py-2 text-center text-color-text-mary border-t border-color-text-mary">
-            <p>&copy; Copyright 2024 @ Armstone Kahura ICTs</p>
-        </div>
-
-    </div>
-</footer>
-
-    
 </body>
 </html>
