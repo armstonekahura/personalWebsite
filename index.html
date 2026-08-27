@@ -1,176 +1,1173 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>armstone developer</title>
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Wanyoike Armstone — IT Professional | Software Developer. Explore my projects, skills, education, experience, and professional journey."
+    >
+
+    <meta
+        name="author"
+        content="Wanyoike Armstone"
+    >
+
+    <title>
+        Wanyoike Armstone | IT Professional | Software Developer
+    </title>
+
+    <!-- Tailwind generated CSS -->
+    <link
+        rel="stylesheet"
+        href="./css/main.css"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
 </head>
-<body class="bg-color-background text-color-text-light tracking-wider">
-    <header>
-        <nav class="container flex justify-between items-center">
-            <div class="py-5 text-color-text-mary font-bold text-3xl">
-                <a href="#home">
-                    <span class="text-color-text-light">armar</span>X:
+
+
+<body class="bg-color-background text-color-text-light">
+
+
+    <!-- =====================================================
+         NAVIGATION
+    ====================================================== -->
+
+    <header
+        id="navbar"
+        class="fixed left-0 right-0 top-0 z-50 border-b border-color-text-mary/30 bg-color-background/95 backdrop-blur-sm"
+    >
+
+        <nav class="container">
+
+            <div class="flex h-20 items-center justify-between">
+
+
+                <!-- Logo / Name -->
+
+                <a
+                    href="#home"
+                    class="flex items-center gap-3"
+                    aria-label="Wanyoike Armstone Home"
+                >
+
+                    <img
+                        src="./img/Logo_v2.png"
+                        alt="Wanyoike Armstone Logo"
+                        class="h-12 w-12 object-cover"
+                    >
+
+                    <div class="hidden sm:block">
+
+                        <span class="block text-lg font-bold">
+                            Wanyoike Armstone
+                        </span>
+
+                        <span class="block text-xs text-color-text-dark">
+                            IT Professional | Software Developer
+                        </span>
+
+                    </div>
+
                 </a>
-            </div>
-            <div>
-                <ul class="hidden lg:flex items-center space-x-6">
-                    <li><a href="#home" class="hover:text-color-text-mary hover:underline ease-in duration-200">Home</a></li>
-                    <li><a href="#portfolio" class="hover:text-color-text-mary hover:underline ease-in duration-200">Portfolio</a></li>
-                    <li><a href="#blog" class="hover:text-color-text-mary hover:underline ease-in duration-200">Blog</a></li>
-                    <li><a href="#aboutMe" class="hover:text-color-text-mary hover:underline ease-in duration-200">AboutMe</a></li>
-                    <li><a href="#contactMe" class="hover:text-color-text-mary hover:underline ease-in duration-200">ContactMe</a></li>
-                </ul>
+
+
+                <!-- Desktop Navigation -->
+
+                <div
+                    id="desktop-menu"
+                    class="hidden items-center space-x-6 lg:flex"
+                >
+
+                    <a
+                        href="#home"
+                        class="text-sm transition duration-200 hover:text-color-text-mary"
+                    >
+                        Home
+                    </a>
+
+                    <a
+                        href="#about"
+                        class="text-sm transition duration-200 hover:text-color-text-mary"
+                    >
+                        About
+                    </a>
+
+                    <a
+                        href="#skills"
+                        class="text-sm transition duration-200 hover:text-color-text-mary"
+                    >
+                        Skills
+                    </a>
+
+                    <a
+                        href="#projects"
+                        class="text-sm transition duration-200 hover:text-color-text-mary"
+                    >
+                        Projects
+                    </a>
+
+                    <a
+                        href="#education"
+                        class="text-sm transition duration-200 hover:text-color-text-mary"
+                    >
+                        Education
+                    </a>
+
+                    <a
+                        href="#experience"
+                        class="text-sm transition duration-200 hover:text-color-text-mary"
+                    >
+                        Experience
+                    </a>
+
+                    <a
+                        href="#contact"
+                        class="rounded-md bg-color-secondary px-4 py-2 text-sm font-semibold transition duration-200 hover:opacity-80"
+                    >
+                        Contact
+                    </a>
+
+                </div>
+
+
+                <!-- Mobile Menu Button -->
+
+                <button
+                    id="mobile-menu-button"
+                    type="button"
+                    class="rounded-md p-3 text-xl lg:hidden"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                >
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
             </div>
 
-            <!-- Mobile Screen-->
-             <div id="hamburger" class="lg:hidden cursor-pointer z-50">
-                <i class="fa-solid fa-bars"></i>
-             </div>
 
-             <div id="menu" class="hidden bg-color-background h-[100vh] absolute inset-0">
-                <ul class="h-full grid place-items-center py-20">
-                    <li><a id="hLink" href="#home" class="hover:text-color-text-mary hover:underline ease-in duration-200">Home</a></li>
-                    <li><a id="hLink" href="#portfolio" class="hover:text-color-text-mary hover:underline ease-in duration-200">Portfolio</a></li>
-                    <li><a id="hLink" href="#blog" class="hover:text-color-text-mary hover:underline ease-in duration-200">Blog</a></li>
-                    <li><a id="hLink" href="#aboutMe" class="hover:text-color-text-mary hover:underline ease-in duration-200">AboutMe</a></li>
-                    <li><a id="hLink" href="#contactMe" class="hover:text-color-text-mary hover:underline ease-in duration-200">ContactMe</a></li>
-                </ul>
-             </div>
+            <!-- Mobile Navigation -->
+
+            <div
+                id="mobile-menu"
+                class="hidden border-t border-color-text-mary/30 py-4 lg:hidden"
+            >
+
+                <div class="flex flex-col space-y-3">
+
+                    <a
+                        href="#home"
+                        class="mobile-link px-3 py-2 hover:text-color-text-mary"
+                    >
+                        Home
+                    </a>
+
+                    <a
+                        href="#about"
+                        class="mobile-link px-3 py-2 hover:text-color-text-mary"
+                    >
+                        About
+                    </a>
+
+                    <a
+                        href="#skills"
+                        class="mobile-link px-3 py-2 hover:text-color-text-mary"
+                    >
+                        Skills
+                    </a>
+
+                    <a
+                        href="#projects"
+                        class="mobile-link px-3 py-2 hover:text-color-text-mary"
+                    >
+                        Projects
+                    </a>
+
+                    <a
+                        href="#education"
+                        class="mobile-link px-3 py-2 hover:text-color-text-mary"
+                    >
+                        Education
+                    </a>
+
+                    <a
+                        href="#experience"
+                        class="mobile-link px-3 py-2 hover:text-color-text-mary"
+                    >
+                        Experience
+                    </a>
+
+                    <a
+                        href="#contact"
+                        class="mobile-link px-3 py-2 text-color-text-mary"
+                    >
+                        Contact
+                    </a>
+
+                </div>
+
+            </div>
+
         </nav>
+
     </header>
-    
+
+
+
+    <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
 
     <main>
-        <section id="home" class="relative">
-            <div class="w-80 h-80 bg-color-secondary absolute top-0 -left-5 -z-10 blur-2xl opacity-30 overflow-hidden rounded-full"></div>
-            <div class="w-80 h-80 bg-color-text-mary absolute bottom-10 right-0 -z-10 blur-2xl opacity-30 overflow-hidden rounded-full"></div>
 
-            <div class="container py-20">
-                <div class="flex flex-col items-center z-20 md:flex-row">
-                    <div class="text-center mb-12 md:text-left md:w-1/2 md:pr-10">
-                        <h1 class="text-3xl md:text-4xl font-bold leading-snug mb-4">
-                            <span class="text-color-text-mary">Hi, </span>
-                            I'm Armstone Kahura.
-                        </h1>
-                        <p class="leading-relaxed mb-10">I am a Software Developer & Tech Enthusiast with a passion for web and mobile app development.
-                            With experience in Laravel, TailwindCSS, and modern technologies, I build functional and beautiful digital solutions.
-                        </p>
-                    </div>
 
-                    <div class="md:w-1/2">
-                        <img class="size-[50vh] rounded-full border border-s-color-text-mary" src="./img/armstonepassport.png" alt="">
-                    </div>
+        <!-- =================================================
+             HOME / HERO
+        ================================================== -->
+
+        <section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="container relative z-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+
+            <!-- Hero Text -->
+            <div class="w-full md:w-1/2 text-center md:text-left">
+
+                <p class="text-color-text-mary text-sm md:text-lg font-semibold tracking-wider mb-3">
+                    Hello, I'm
+                </p>
+
+                <h1
+                    id="profile-name"
+                    class="text-4xl md:text-6xl font-bold text-color-text-light mb-4"
+                >
+                    Loading...
+                </h1>
+
+                <h2
+                    id="profile-title"
+                    class="text-2xl md:text-3xl font-semibold text-color-text-mary mb-5"
+                >
+                    Loading...
+                </h2>
+
+                <p
+                    id="profile-tagline"
+                    class="text-lg text-color-text-dark leading-relaxed max-w-2xl mb-8"
+                >
+                    Loading...
+                </p>
+
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+
+                    <a
+                        href="#projects"
+                        class="px-6 py-3 rounded-md bg-color-secondary text-color-text-light font-semibold hover:opacity-80 duration-200"
+                    >
+                        View My Work
+                    </a>
+
+                    <a
+                        href="#contact"
+                        class="px-6 py-3 rounded-md border border-color-text-mary text-color-text-mary font-semibold hover:bg-color-text-mary hover:text-color-primary duration-200"
+                    >
+                        Contact Me
+                    </a>
+
                 </div>
-            </div>
-        </section>
 
-        <section id="portfolio" class="bg-color-background">
-            <div class="container py-20">
+            </div>
+
+
+            <!-- Profile Image -->
+            <div class="w-full md:w-1/2 flex justify-center">
+
+                <div class="relative">
+
+                    <div class="absolute inset-0 rounded-full bg-color-text-mary opacity-30 blur-2xl"></div>
+
+                    <img
+                        id="profile-image"
+                        src="./img/armstonepassport.png"
+                        alt="Wanyoike Armstone"
+                        class="relative z-10 w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-2 border-color-text-mary shadow-xl"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <a
+        href="#about"
+        class="absolute bottom-10 left-1/2 -translate-x-1/2 text-color-text-mary animate-bounce"
+        aria-label="Scroll to About section"
+    >
+        ↓
+    </a>
+
+</section>
+
+
+
+        <!-- ==========================================
+        ABOUT SECTION
+    =========================================== -->
+
+    <section id="about" class="py-20 md:py-28">
+
+        <div class="container">
+
+            <!-- Section Heading -->
+            <div class="text-center mb-12">
+
+                <p class="text-color-text-mary text-sm font-semibold tracking-wider mb-2">
+                    GET TO KNOW ME
+                </p>
+
+                <h2 class="text-3xl md:text-4xl font-bold text-color-text-light">
+                    About Me
+                </h2>
+
+            </div>
+
+
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+
+                <!-- About Text -->
                 <div>
-                    <!-- <h4>My Portfolio</h4>
-                    <h1>gsf</h1> -->
+
+                    <h3 class="text-2xl md:text-3xl font-bold text-color-text-light mb-5">
+                        IT Professional & Software Developer
+                    </h3>
+
+                    <p
+                        id="profile-about"
+                        class="text-color-text-dark leading-relaxed mb-6"
+                    >
+                        Loading...
+                    </p>
+
+
+                    <!-- Contact / Social Links -->
+                    <div class="flex flex-wrap gap-4">
+
+                        <a
+                            id="github-link"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="px-4 py-2 rounded-md border border-color-text-mary text-color-text-mary hover:bg-color-text-mary hover:text-color-primary duration-200"
+                        >
+                            GitHub
+                        </a>
+
+                        <a
+                            id="linkedin-link"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="px-4 py-2 rounded-md border border-color-text-mary text-color-text-mary hover:bg-color-text-mary hover:text-color-primary duration-200"
+                        >
+                            LinkedIn
+                        </a>
+
+                        <a
+                            id="email-link"
+                            href="#"
+                            class="px-4 py-2 rounded-md bg-color-secondary text-color-text-light hover:opacity-80 duration-200"
+                        >
+                            Get In Touch
+                        </a>
+
+                    </div>
+
                 </div>
+
+
+                <!-- About Highlights -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <div
+                        class="p-6 rounded-lg bg-color-primary border border-color-text-mary/30"
+                    >
+
+                        <div class="text-color-text-mary text-2xl mb-3">
+                            💻
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-color-text-light mb-2">
+                            Software Development
+                        </h4>
+
+                        <p class="text-sm text-color-text-dark leading-relaxed">
+                            Building practical applications and digital solutions
+                            using modern development technologies.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="p-6 rounded-lg bg-color-primary border border-color-text-mary/30"
+                    >
+
+                        <div class="text-color-text-mary text-2xl mb-3">
+                            🛠️
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-color-text-light mb-2">
+                            IT & Systems
+                        </h4>
+
+                        <p class="text-sm text-color-text-dark leading-relaxed">
+                            Interested in systems, infrastructure, databases,
+                            networking and technology support.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="p-6 rounded-lg bg-color-primary border border-color-text-mary/30"
+                    >
+
+                        <div class="text-color-text-mary text-2xl mb-3">
+                            🔐
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-color-text-light mb-2">
+                            Cybersecurity
+                        </h4>
+
+                        <p class="text-sm text-color-text-dark leading-relaxed">
+                            Continuously developing knowledge in cybersecurity,
+                            defensive security and secure systems.
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="p-6 rounded-lg bg-color-primary border border-color-text-mary/30"
+                    >
+
+                        <div class="text-color-text-mary text-2xl mb-3">
+                            📚
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-color-text-light mb-2">
+                            Continuous Learning
+                        </h4>
+
+                        <p class="text-sm text-color-text-dark leading-relaxed">
+                            Continuously learning and expanding my technical
+                            skills through projects and practical experience.
+                        </p>
+
+                    </div>
+
+                </div>
+
             </div>
+
+        </div>
+
+</section>
+
+
+
+        <!-- ==========================================
+        SKILLS SECTION
+        =========================================== -->
+
+      <section id="skills" class="py-20 md:py-28">
+
+          <div class="container">
+
+              <!-- Section Heading -->
+              <div class="text-center mb-12">
+
+                  <p class="text-color-text-mary text-sm font-semibold tracking-wider mb-2">
+                      MY EXPERTISE
+                  </p>
+
+                  <h2 class="text-3xl md:text-4xl font-bold text-color-text-light mb-4">
+                      Skills & Technologies
+                  </h2>
+
+                  <p class="text-color-text-dark max-w-2xl mx-auto leading-relaxed">
+                      Technologies and tools I use while building software,
+                      working with IT systems, and continuously expanding my
+                      technical knowledge.
+                  </p>
+
+              </div>
+
+
+              <!-- Dynamic Skills Container -->
+              <div
+                  id="skills-container"
+                  class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+
+                  <!-- Loading state -->
+                  <div class="col-span-full text-center text-color-text-dark">
+                      Loading skills...
+                  </div>
+
+              </div>
+
+          </div>
+
+      </section>
+
+
+
+        <!-- ==========================================
+                    PROJECTS SECTION
+        =========================================== -->
+
+      <section id="projects" class="py-20 md:py-28">
+
+          <div class="container">
+
+              <!-- Section Heading -->
+              <div class="text-center mb-12">
+
+                  <p class="text-color-text-mary text-sm font-semibold tracking-wider mb-2">
+                      MY WORK
+                  </p>
+
+                  <h2 class="text-3xl md:text-4xl font-bold text-color-text-light mb-4">
+                      Featured Projects
+                  </h2>
+
+                  <p class="text-color-text-dark max-w-2xl mx-auto leading-relaxed">
+                      Practical applications and technical projects I've built
+                      while developing my skills and exploring real-world problems.
+                  </p>
+
+              </div>
+
+
+              <!-- Dynamic Projects Container -->
+
+              <div
+                  id="projects-container"
+                  class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+              >
+
+                  <div class="col-span-full text-center text-color-text-dark">
+                      Loading projects...
+                  </div>
+
+              </div>
+
+
+              <!-- Empty State -->
+
+              <div
+                  id="projects-empty"
+                  class="hidden text-center text-color-text-dark mt-8"
+              >
+                  More projects coming soon.
+              </div>
+
+          </div>
+
+      </section>
+
+
+
+        <!-- =================================================
+             EDUCATION
+        ================================================== -->
+
+        <section
+            id="education"
+            class="scroll-mt-20 bg-color-primary py-20 md:py-28"
+        >
+
+            <div class="container">
+
+                <div
+                    class="reveal mb-12 text-center"
+                >
+
+                    <p
+                        class="mb-3 text-sm font-semibold tracking-wider text-color-text-mary"
+                    >
+                        EDUCATION
+                    </p>
+
+
+                    <h2
+                        class="text-3xl font-bold md:text-4xl"
+                    >
+                        Academic & Professional Development
+                    </h2>
+
+                </div>
+
+
+
+                <div
+                    class="reveal mx-auto max-w-3xl rounded-lg border border-color-text-mary/30 p-6 md:p-8"
+                >
+
+                    <div class="flex gap-5">
+
+                        <div
+                            class="hidden h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-color-secondary sm:flex"
+                        >
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <p
+                                class="mb-2 text-sm text-color-text-mary"
+                            >
+                                Bachelor of Science in Information Technology
+                            </p>
+
+
+                            <h3
+                                class="mb-2 text-2xl font-bold"
+                            >
+                                Kaimosi Friends University
+                            </h3>
+
+
+                            <p
+                                class="mb-4 text-color-text-dark"
+                            >
+                                Information Technology
+                            </p>
+
+
+                            <p
+                                class="leading-relaxed text-color-text-dark"
+                            >
+                                Academic foundation covering software
+                                development, databases, networking,
+                                systems, information technology, and
+                                related computing disciplines.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
+
+
+
+        <!-- =================================================
+             EXPERIENCE
+        ================================================== -->
+
+        <section
+            id="experience"
+            class="scroll-mt-20 py-20 md:py-28"
+        >
+
+            <div class="container">
+
+                <div
+                    class="reveal mb-12 text-center"
+                >
+
+                    <p
+                        class="mb-3 text-sm font-semibold tracking-wider text-color-text-mary"
+                    >
+                        EXPERIENCE
+                    </p>
+
+
+                    <h2
+                        class="text-3xl font-bold md:text-4xl"
+                    >
+                        Professional Experience
+                    </h2>
+
+                </div>
+
+
+
+                <div
+                    class="reveal mx-auto max-w-3xl rounded-lg border border-color-text-mary/30 p-6 md:p-8"
+                >
+
+                    <div class="flex gap-5">
+
+                        <div
+                            class="hidden h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-color-secondary sm:flex"
+                        >
+
+                            <i class="fa-solid fa-briefcase"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <p
+                                class="mb-2 text-sm text-color-text-mary"
+                            >
+                                Industrial Attachment
+                            </p>
+
+
+                            <h3
+                                class="mb-2 text-2xl font-bold"
+                            >
+                                Kenya Ports Authority
+                            </h3>
+
+
+                            <p
+                                class="mb-4 text-color-text-dark"
+                            >
+                                Information Technology / IT Support
+                            </p>
+
+
+                            <ul
+                                class="space-y-2 text-color-text-dark"
+                            >
+
+                                <li>
+                                    <i class="fa-solid fa-check mr-2 text-color-text-mary"></i>
+                                    IT help desk support and troubleshooting
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check mr-2 text-color-text-mary"></i>
+                                    Computer setup and maintenance
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check mr-2 text-color-text-mary"></i>
+                                    Installing and configuring antivirus software
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check mr-2 text-color-text-mary"></i>
+                                    Adding computers to organizational domains
+                                </li>
+
+                                <li>
+                                    <i class="fa-solid fa-check mr-2 text-color-text-mary"></i>
+                                    Network installation and Ethernet cable crimping
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RESUME
+        ================================================== -->
+
+        <section
+            id="resume"
+            class="bg-color-primary py-20"
+        >
+
+            <div class="container">
+
+                <div
+                    class="reveal mx-auto max-w-3xl text-center"
+                >
+
+                    <i
+                        class="fa-solid fa-file-lines mb-5 text-4xl text-color-text-mary"
+                    ></i>
+
+
+                    <h2
+                        class="mb-4 text-3xl font-bold"
+                    >
+                        Interested in My Background?
+                    </h2>
+
+
+                    <p
+                        class="mb-7 text-color-text-dark"
+                    >
+                        Download my latest CV to learn more about
+                        my education, technical skills, projects,
+                        and experience.
+                    </p>
+
+
+                    <a
+                        id="cv-download"
+                        href="#"
+                        class="inline-block rounded-md bg-color-secondary px-7 py-3 font-semibold transition duration-200 hover:opacity-80"
+                    >
+
+                        <i class="fa-solid fa-download mr-2"></i>
+
+                        Download CV
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CONTACT
+        ================================================== -->
+
+        <section
+            id="contact"
+            class="scroll-mt-20 py-20 md:py-28"
+        >
+
+            <div class="container">
+
+                <div
+                    class="reveal mx-auto max-w-3xl text-center"
+                >
+
+                    <p
+                        class="mb-3 text-sm font-semibold tracking-wider text-color-text-mary"
+                    >
+                        GET IN TOUCH
+                    </p>
+
+
+                    <h2
+                        class="mb-5 text-3xl font-bold md:text-4xl"
+                    >
+                        Let's Connect
+                    </h2>
+
+
+                    <p
+                        class="mb-8 leading-relaxed text-color-text-dark"
+                    >
+                        Whether you are interested in my work,
+                        have an opportunity to discuss, or simply
+                        want to connect, feel free to reach out.
+                    </p>
+
+
+
+                    <div
+                        class="flex flex-wrap justify-center gap-4"
+                    >
+
+                        <!-- Email -->
+
+                        <a
+                            href="mailto:your-email@example.com"
+                            class="rounded-md border border-color-text-mary px-5 py-3 text-color-text-mary transition duration-200 hover:bg-color-text-mary hover:text-color-primary"
+                        >
+
+                            <i class="fa-solid fa-envelope mr-2"></i>
+
+                            Email Me
+
+                        </a>
+
+
+
+                        <!-- LinkedIn -->
+
+                        <a
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="rounded-md border border-color-text-mary px-5 py-3 text-color-text-mary transition duration-200 hover:bg-color-text-mary hover:text-color-primary"
+                        >
+
+                            <i class="fa-brands fa-linkedin mr-2"></i>
+
+                            LinkedIn
+
+                        </a>
+
+
+
+                        <!-- GitHub -->
+
+                        <a
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="rounded-md border border-color-text-mary px-5 py-3 text-color-text-mary transition duration-200 hover:bg-color-text-mary hover:text-color-primary"
+                        >
+
+                            <i class="fa-brands fa-github mr-2"></i>
+
+                            GitHub
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
     </main>
-    
 
 
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer
+        class="border-t border-color-text-mary/30 bg-color-primary py-8"
+    >
+
+        <div class="container">
+
+            <div
+                class="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left"
+            >
+
+                <div>
+
+                    <p class="font-semibold">
+                        Wanyoike Armstone
+                    </p>
+
+                    <p class="text-sm text-color-text-dark">
+                        IT Professional | Software Developer
+                    </p>
+
+                </div>
+
+
+                <p
+                    class="text-sm text-color-text-dark"
+                >
+                    &copy;
+
+                    <span id="current-year"></span>
+
+                    Wanyoike Armstone.
+                    All rights reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
 
     <script>
-        //mobile menu
-        const hamburger = document.querySelector('#hamburger');
-        const menu = document.querySelector('#menu');
-        const hLink = document.querySelector('#hLink');
-        const faSolid = document.querySelector(".fa-solid");
 
-        hamburger.addEventListener("click", () => {
-            menu.classList.toggle('hidden');
-            faSolid.classList.toggle('fa-xmark');
-        })
-        
-        hLink.forEach(link => {
-            link.addEventListener('click', () => {
-                menu.classList.toggle('hidden');
-                faSolid.classList.toggle('fa-xmark');
-            })
-        })
+
+        /* =====================================================
+           MOBILE MENU
+        ====================================================== */
+
+        const mobileMenuButton =
+            document.getElementById("mobile-menu-button");
+
+        const mobileMenu =
+            document.getElementById("mobile-menu");
+
+        const mobileLinks =
+            document.querySelectorAll(".mobile-link");
+
+
+        mobileMenuButton.addEventListener("click", () => {
+
+            const isHidden =
+                mobileMenu.classList.contains("hidden");
+
+
+            mobileMenu.classList.toggle("hidden");
+
+
+            mobileMenuButton.setAttribute(
+                "aria-expanded",
+                String(isHidden)
+            );
+
+
+            const icon =
+                mobileMenuButton.querySelector("i");
+
+
+            if (isHidden) {
+
+                icon.classList.remove("fa-bars");
+
+                icon.classList.add("fa-xmark");
+
+            } else {
+
+                icon.classList.remove("fa-xmark");
+
+                icon.classList.add("fa-bars");
+
+            }
+
+        });
+
+
+
+        /* =====================================================
+           CLOSE MOBILE MENU WHEN LINK IS CLICKED
+        ====================================================== */
+
+        mobileLinks.forEach((link) => {
+
+            link.addEventListener("click", () => {
+
+                mobileMenu.classList.add("hidden");
+
+
+                mobileMenuButton.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+
+                const icon =
+                    mobileMenuButton.querySelector("i");
+
+
+                icon.classList.remove("fa-xmark");
+
+                icon.classList.add("fa-bars");
+
+            });
+
+        });
+
+
+
+        /* =====================================================
+           SCROLL REVEAL
+        ====================================================== */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+
+        const revealObserver =
+            new IntersectionObserver(
+                (entries, observer) => {
+
+                    entries.forEach((entry) => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("active");
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+
+        revealElements.forEach((element) => {
+
+            revealObserver.observe(element);
+
+        });
+
+
+
+        /* =====================================================
+           CURRENT YEAR
+        ====================================================== */
+
+        document.getElementById(
+            "current-year"
+        ).textContent = new Date().getFullYear();
+
+
+
+        /* =====================================================
+           NAVBAR SHADOW ON SCROLL
+        ====================================================== */
+
+        const navbar =
+            document.getElementById("navbar");
+
+
+        window.addEventListener("scroll", () => {
+
+            if (window.scrollY > 30) {
+
+                navbar.classList.add("shadow-xl");
+
+            } else {
+
+                navbar.classList.remove("shadow-xl");
+
+            }
+
+        });
 
     </script>
-    <footer>
-    <div class="bg-color-primary ">
-        <div class="container max-w-screen-lg mx-auto px-4 md:px-8 py-6 ">
-            <div class="grid gap-10 md:grid-cols-3 pb-2">
-                <div class="space-y-3 items-center">
-                    <h4 class="font-mono font-bold text-lg">Follow Me:</h4>
 
-                    <div class="flex flex-col space-y-3">
-                        <i class="fa-brands fa-github cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Github</a></i>
-                        <i class="fa-brands fa-facebook-f cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Facebook</a></i>
-                        <i class="fa-brands fa-twitter cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Twitter</a></i>
-                        <i class="fa-brands fa-instagram cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Instagram</a></i>
-                        <i class="fa-brands fa-youtube cursor-pointer hover:text-color-text-mary"> | <a class="font-mono hover:border hover:border-color-text-mary hover:rounded-md duration-200" href="#">Youtube</a></i>
-                    </div>
-                </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/main.js"></script>
 
-                <div class="flex gap-4">
-                    <div class="flex justify-between md:justify-around font-mono">
-                        <div class="space-y-3">
-                            <h4 class="font-bold text-lg">Quick Links</h4>
-                            <ul class="space-y-2">
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Home</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Blog</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Portfolio</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">AboutMe</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">ContactMe</a></li>
-                            </ul>
-                        </div>
-
-                    </div>
-                    <div class="flex justify-between md:justify-around font-mono">
-                        <div class="space-y-3">
-                            <h4 class="font-bold text-lg">:</h4>
-                            <ul class="space-y-2">
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Github</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Testimonials</a></li>
-                                <li class="underline hover:no-underline hover:text-color-text-mary"><a href="#home">Terms & Conditions</a></li>
-                                <li><button class="bg-color-text-mary text-color-primary px-9 py-1 rounded-md capitalize font-bold hover:opacity-80 ease-in duration-200">Register</button></li>
-                                <li><button class="bg-color-text-mary text-color-primary px-12 py-1 rounded-md capitalize font-bold hover:opacity-80 ease-in duration-200">Login</button></li>
-                            </ul>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="space-y-3 font-mono">
-                    <h4 class="font-bold text-lg">News Panel</h4>
-                    <p class="leading-relaxed">Subscribe With Email To Be Informed On My Latest Projects And Blogs</p>
-                    <div class="flex items-center">
-                        <input type="text" class="w-3/4 text-color-text-dark bg-white p-2 lg:p-rounded-1-md focus:outline-none" placeholder="Enter Your Email">
-                        <button type="submit" class="bg-color-text-mary text-color-background px-4 py-2 lg:px-5 lg:py-3 rounded-r-md hover:opacity-90">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
-                    </div>
-
-
-                </div>
-
-
-
-            </div>
-        </div>
-
-
-        <div class="py-2 text-center text-color-text-mary border-t border-color-text-mary">
-            <p>&copy; Copyright 2024 @ Armstone Kahura ICTs</p>
-        </div>
-
-    </div>
-</footer>
-
-    
 </body>
+
 </html>
