@@ -27,6 +27,11 @@ document.addEventListener("DOMContentLoaded", () => {
     loadProfile();
     loadSkills();
     loadProjects();
+    loadEducation();
+    loadExperience();
+    loadCV()
+    
+    submitContactForm()
 
 });
 
@@ -206,6 +211,202 @@ function displayProfile(profile) {
 
         emailLink.href =
             `mailto:${profile.email}`;
+
+    }
+
+        // --------------------------------------
+    // CONTACT EMAIL
+    // --------------------------------------
+
+    const contactEmail =
+        document.getElementById("contact-email");
+
+    const contactEmailText =
+        document.getElementById("contact-email-text");
+
+
+    if (contactEmail && profile.email) {
+
+        contactEmail.href =
+            `mailto:${profile.email}`;
+
+    }
+
+
+    if (contactEmailText) {
+
+        contactEmailText.textContent =
+            profile.email || "Email unavailable";
+
+    }
+
+
+    // --------------------------------------
+    // CONTACT PHONE
+    // --------------------------------------
+
+    const contactPhone =
+        document.getElementById("contact-phone");
+
+    const contactPhoneText =
+        document.getElementById("contact-phone-text");
+
+
+    if (contactPhone && profile.phone) {
+
+        contactPhone.href =
+            `tel:${profile.phone}`;
+
+    }
+
+
+    if (contactPhoneText) {
+
+        contactPhoneText.textContent =
+            profile.phone || "Phone unavailable";
+
+    }
+
+
+    // --------------------------------------
+    // CONTACT LINKEDIN
+    // --------------------------------------
+
+    const contactLinkedin =
+        document.getElementById("contact-linkedin");
+
+
+    if (
+        contactLinkedin &&
+        profile.linkedin_url
+    ) {
+
+        contactLinkedin.href =
+            profile.linkedin_url;
+
+    }
+
+
+    // --------------------------------------
+    // CONTACT GITHUB
+    // --------------------------------------
+
+    const contactGithub =
+        document.getElementById("contact-github");
+
+
+    if (
+        contactGithub &&
+        profile.github_url
+    ) {
+
+        contactGithub.href =
+            profile.github_url;
+
+    }
+
+}
+
+// ==========================================
+// LOAD CV
+// ==========================================
+
+async function loadCV() {
+
+    const downloadLink =
+        document.getElementById("cv-download");
+
+    const downloadText =
+        document.getElementById("cv-download-text");
+
+
+    if (!downloadLink) {
+        return;
+    }
+
+
+    try {
+
+        const { data, error } =
+            await supabaseClient
+                .from("cv")
+                .select("*")
+                .eq("is_active", true)
+                .order(
+                    "uploaded_at",
+                    { ascending: false }
+                )
+                .limit(1)
+                .maybeSingle();
+
+
+        if (error) {
+
+            console.error(
+                "Error loading CV:",
+                error
+            );
+
+            if (downloadText) {
+                downloadText.textContent =
+                    "CV unavailable";
+            }
+
+            downloadLink.removeAttribute("href");
+
+            return;
+        }
+
+
+        if (!data) {
+
+            console.warn(
+                "No active CV found."
+            );
+
+            if (downloadText) {
+                downloadText.textContent =
+                    "CV unavailable";
+            }
+
+            downloadLink.removeAttribute("href");
+
+            return;
+        }
+
+
+        console.log(
+            "CV loaded:",
+            data
+        );
+
+
+        downloadLink.href =
+            data.file_url;
+
+
+        downloadLink.target =
+            "_blank";
+
+
+        downloadLink.rel =
+            "noopener noreferrer";
+
+
+        if (downloadText) {
+
+            downloadText.textContent =
+                "Download CV";
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Unexpected error loading CV:",
+            error
+        );
 
     }
 
@@ -728,6 +929,857 @@ function displayProjects(projects) {
 
 }
 
+// ==========================================
+// LOAD EDUCATION
+// ==========================================
+
+async function loadEducation() {
+
+    const container =
+        document.getElementById("education-container");
+
+
+    if (!container) {
+        return;
+    }
+
+
+    try {
+
+        const { data, error } =
+            await supabaseClient
+                .from("education")
+                .select("*")
+                .order(
+                    "display_order",
+                    { ascending: true }
+                );
+
+
+        if (error) {
+
+            console.error(
+                "Error loading education:",
+                error
+            );
+
+
+            container.innerHTML = `
+                <p class="text-center text-color-text-dark">
+                    Unable to load education information.
+                </p>
+            `;
+
+            return;
+        }
+
+
+        console.log(
+            "Education loaded:",
+            data
+        );
+
+
+        displayEducation(data);
+
+
+    } catch (error) {
+
+        console.error(
+            "Unexpected error loading education:",
+            error
+        );
+
+    }
+
+}
+
+
+// ==========================================
+// DISPLAY EDUCATION
+// ==========================================
+
+function displayEducation(education) {
+
+    const container =
+        document.getElementById("education-container");
+
+
+    const emptyMessage =
+        document.getElementById("education-empty");
+
+
+    if (!container) {
+        return;
+    }
+
+
+    // --------------------------------------
+    // EMPTY STATE
+    // --------------------------------------
+
+    if (!education || education.length === 0) {
+
+        container.innerHTML = "";
+
+        if (emptyMessage) {
+            emptyMessage.classList.remove("hidden");
+        }
+
+        return;
+    }
+
+
+    if (emptyMessage) {
+        emptyMessage.classList.add("hidden");
+    }
+
+
+    // --------------------------------------
+    // EDUCATION CARDS
+    // --------------------------------------
+
+    container.innerHTML = education.map(item => {
+
+        const startDate =
+            formatDate(item.start_date);
+
+        const endDate =
+            formatDate(item.end_date);
+
+
+        let dateRange = "";
+
+        if (startDate && endDate) {
+
+            dateRange =
+                `${startDate} – ${endDate}`;
+
+        } else if (startDate) {
+
+            dateRange =
+                `${startDate} – Present`;
+
+        } else if (endDate) {
+
+            dateRange =
+                endDate;
+
+        }
+
+
+        return `
+
+            <article
+                class="relative bg-color-primary border border-color-text-mary/30 rounded-lg p-6 md:p-8 shadow-xl hover:border-color-text-mary transition-all duration-300"
+            >
+
+                <!-- Timeline Indicator -->
+
+                <div
+                    class="absolute -left-2 top-8 hidden md:block w-4 h-4 rounded-full bg-color-text-mary border-4 border-color-background"
+                ></div>
+
+
+                <!-- Date -->
+
+                ${
+                    dateRange
+                    ? `
+
+                        <p
+                            class="text-sm text-color-text-mary font-semibold mb-3"
+                        >
+                            ${escapeHTML(dateRange)}
+                        </p>
+
+                      `
+                    : ""
+                }
+
+
+                <!-- Qualification -->
+
+                <h3
+                    class="text-xl md:text-2xl font-semibold text-color-text-light mb-2"
+                >
+                    ${escapeHTML(item.qualification)}
+                </h3>
+
+
+                <!-- Field -->
+
+                ${
+                    item.field_of_study
+                    ? `
+
+                        <p
+                            class="text-lg text-color-text-mary mb-2"
+                        >
+                            ${escapeHTML(item.field_of_study)}
+                        </p>
+
+                      `
+                    : ""
+                }
+
+
+                <!-- Institution -->
+
+                <div class="mb-4">
+
+                    ${
+                        item.institution_url
+                        ? `
+
+                            <a
+                                href="${escapeHTML(item.institution_url)}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-color-text-light hover:text-color-text-mary transition"
+                            >
+                                ${escapeHTML(item.institution)}
+                            </a>
+
+                          `
+                        : `
+
+                            <p class="text-color-text-light">
+                                ${escapeHTML(item.institution)}
+                            </p>
+
+                          `
+                    }
+
+                </div>
+
+
+                <!-- Description -->
+
+                ${
+                    item.description
+                    ? `
+
+                        <p
+                            class="text-color-text-dark leading-relaxed"
+                        >
+                            ${escapeHTML(item.description)}
+                        </p>
+
+                      `
+                    : ""
+                }
+
+            </article>
+
+        `;
+
+    }).join("");
+
+}
+
+// ==========================================
+// LOAD EXPERIENCE
+// ==========================================
+
+async function loadExperience() {
+
+    const container =
+        document.getElementById("experience-container");
+
+    if (!container) {
+        return;
+    }
+
+    try {
+
+        const { data, error } =
+            await supabaseClient
+                .from("experience")
+                .select("*")
+                .order(
+                    "display_order",
+                    { ascending: true }
+                );
+
+        if (error) {
+
+            console.error(
+                "Error loading experience:",
+                error
+            );
+
+            container.innerHTML = `
+                <p class="text-center text-color-text-dark">
+                    Unable to load experience information.
+                </p>
+            `;
+
+            return;
+        }
+
+        console.log(
+            "Experience loaded:",
+            data
+        );
+
+        displayExperience(data);
+
+    } catch (error) {
+
+        console.error(
+            "Unexpected error loading experience:",
+            error
+        );
+
+    }
+}
+
+
+// ==========================================
+// DISPLAY EXPERIENCE
+// ==========================================
+
+function displayExperience(experience) {
+
+    const container =
+        document.getElementById("experience-container");
+
+    const emptyMessage =
+        document.getElementById("experience-empty");
+
+    if (!container) {
+        return;
+    }
+
+
+    // Empty state
+
+    if (!experience || experience.length === 0) {
+
+        container.innerHTML = "";
+
+        if (emptyMessage) {
+            emptyMessage.classList.remove("hidden");
+        }
+
+        return;
+    }
+
+
+    if (emptyMessage) {
+        emptyMessage.classList.add("hidden");
+    }
+
+
+    // Experience cards
+
+    container.innerHTML = experience.map(item => {
+
+        const startDate =
+            formatDate(item.start_date);
+
+        const endDate =
+            formatDate(item.end_date);
+
+        let dateRange = "";
+
+        if (startDate && endDate) {
+
+            dateRange =
+                `${startDate} – ${endDate}`;
+
+        } else if (startDate) {
+
+            dateRange =
+                `${startDate} – Present`;
+
+        } else if (endDate) {
+
+            dateRange =
+                endDate;
+
+        }
+
+
+        const responsibilities =
+            Array.isArray(item.responsibilities)
+                ? item.responsibilities
+                : [];
+
+
+        return `
+
+            <article
+                class="relative bg-color-primary border border-color-text-mary/30 rounded-lg p-6 md:p-8 shadow-xl hover:border-color-text-mary transition-all duration-300"
+            >
+
+                <!-- Timeline Indicator -->
+
+                <div
+                    class="absolute -left-2 top-8 hidden md:block w-4 h-4 rounded-full bg-color-text-mary border-4 border-color-background"
+                ></div>
+
+
+                <!-- Date -->
+
+                ${
+                    dateRange
+                    ? `
+
+                        <p
+                            class="text-sm text-color-text-mary font-semibold mb-3"
+                        >
+                            ${escapeHTML(dateRange)}
+                        </p>
+
+                      `
+                    : ""
+                }
+
+
+                <!-- Position -->
+
+                <h3
+                    class="text-xl md:text-2xl font-semibold text-color-text-light mb-2"
+                >
+                    ${escapeHTML(item.position)}
+                </h3>
+
+
+                <!-- Organization -->
+
+                <div class="mb-3">
+
+                    ${
+                        item.organization_url
+                        ? `
+
+                            <a
+                                href="${escapeHTML(item.organization_url)}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-lg text-color-text-mary hover:underline"
+                            >
+                                ${escapeHTML(item.organization)}
+                            </a>
+
+                          `
+                        : `
+
+                            <p
+                                class="text-lg text-color-text-mary"
+                            >
+                                ${escapeHTML(item.organization)}
+                            </p>
+
+                          `
+                    }
+
+                </div>
+
+
+                <!-- Employment Type / Location -->
+
+                <div
+                    class="flex flex-wrap gap-3 mb-5 text-sm text-color-text-dark"
+                >
+
+                    ${
+                        item.employment_type
+                        ? `
+
+                            <span>
+                                ${escapeHTML(item.employment_type)}
+                            </span>
+
+                          `
+                        : ""
+                    }
+
+
+                    ${
+                        item.location
+                        ? `
+
+                            <span>
+                                • ${escapeHTML(item.location)}
+                            </span>
+
+                          `
+                        : ""
+                    }
+
+                </div>
+
+
+                <!-- Description -->
+
+                ${
+                    item.description
+                    ? `
+
+                        <p
+                            class="text-color-text-dark leading-relaxed mb-5"
+                        >
+                            ${escapeHTML(item.description)}
+                        </p>
+
+                      `
+                    : ""
+                }
+
+
+                <!-- Responsibilities -->
+
+                ${
+                    responsibilities.length
+                    ? `
+
+                        <div>
+
+                            <h4
+                                class="text-color-text-light font-semibold mb-3"
+                            >
+                                Responsibilities
+                            </h4>
+
+
+                            <ul
+                                class="space-y-2 text-color-text-dark"
+                            >
+
+                                ${responsibilities.map(
+                                    responsibility => `
+
+                                        <li class="flex gap-2">
+
+                                            <span
+                                                class="text-color-text-mary"
+                                            >
+                                                →
+                                            </span>
+
+                                            <span>
+                                                ${escapeHTML(responsibility)}
+                                            </span>
+
+                                        </li>
+
+                                    `
+                                ).join("")}
+
+                            </ul>
+
+                        </div>
+
+                      `
+                    : ""
+                }
+
+            </article>
+
+        `;
+
+    }).join("");
+
+}
+
+// ==========================================
+// CONTACT FORM
+// ==========================================
+
+function submitContactForm() {
+
+    const form =
+        document.getElementById("contact-form");
+
+
+    if (!form) {
+        return;
+    }
+
+
+    form.addEventListener(
+        "submit",
+        async function (event) {
+
+            event.preventDefault();
+
+
+            const nameInput =
+                document.getElementById("contact-name");
+
+            const emailInput =
+                document.getElementById("contact-email-input");
+
+            const subjectInput =
+                document.getElementById("contact-subject");
+
+            const messageInput =
+                document.getElementById("contact-message");
+
+            const statusElement =
+                document.getElementById("contact-status");
+
+            const submitButton =
+                document.getElementById("contact-submit");
+
+            const submitText =
+                document.getElementById("contact-submit-text");
+
+
+            const fullName =
+                nameInput.value.trim();
+
+            const email =
+                emailInput.value.trim();
+
+            const subject =
+                subjectInput.value.trim();
+
+            const message =
+                messageInput.value.trim();
+
+
+            // --------------------------------------
+            // VALIDATION
+            // --------------------------------------
+
+            if (
+                !fullName ||
+                !email ||
+                !message
+            ) {
+
+                showContactStatus(
+                    "Please fill in your name, email address, and message.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // Basic email validation
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (!emailPattern.test(email)) {
+
+                showContactStatus(
+                    "Please enter a valid email address.",
+                    "error"
+                );
+
+                return;
+            }
+
+
+            // --------------------------------------
+            // DISABLE BUTTON
+            // --------------------------------------
+
+            submitButton.disabled =
+                true;
+
+
+            submitText.textContent =
+                "Sending...";
+
+
+            hideContactStatus();
+
+
+            try {
+
+                const { error } =
+                    await supabaseClient
+                        .from("contacts")
+                        .insert([
+                            {
+                                full_name:
+                                    fullName,
+
+                                email:
+                                    email,
+
+                                subject:
+                                    subject || null,
+
+                                message:
+                                    message,
+
+                                status:
+                                    "new"
+                            }
+                        ]);
+
+
+                if (error) {
+
+                    console.error(
+                        "Error submitting contact form:",
+                        error
+                    );
+
+
+                    showContactStatus(
+                        "Sorry, your message could not be sent. Please try again.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                // --------------------------------------
+                // SUCCESS
+                // --------------------------------------
+
+                showContactStatus(
+                    "Thank you! Your message has been sent successfully.",
+                    "success"
+                );
+
+
+                form.reset();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Unexpected contact form error:",
+                    error
+                );
+
+
+                showContactStatus(
+                    "Something went wrong. Please try again.",
+                    "error"
+                );
+
+
+            } finally {
+
+                submitButton.disabled =
+                    false;
+
+                submitText.textContent =
+                    "Send Message";
+
+            }
+
+        }
+    );
+
+}
+
+
+
+// ==========================================
+// CONTACT STATUS
+// ==========================================
+
+function showContactStatus(
+    message,
+    type
+) {
+
+    const statusElement =
+        document.getElementById("contact-status");
+
+
+    if (!statusElement) {
+        return;
+    }
+
+
+    statusElement.textContent =
+        message;
+
+
+    statusElement.classList.remove(
+        "hidden",
+        "text-red-400",
+        "text-green-400",
+        "bg-red-400/10",
+        "bg-green-400/10"
+    );
+
+
+    if (type === "success") {
+
+        statusElement.classList.add(
+            "text-green-400",
+            "bg-green-400/10"
+        );
+
+    } else {
+
+        statusElement.classList.add(
+            "text-red-400",
+            "bg-red-400/10"
+        );
+
+    }
+
+}
+
+
+
+// ==========================================
+// HIDE CONTACT STATUS
+// ==========================================
+
+function hideContactStatus() {
+
+    const statusElement =
+        document.getElementById("contact-status");
+
+
+    if (statusElement) {
+
+        statusElement.classList.add(
+            "hidden"
+        );
+
+    }
+
+}
+
+// ==========================================
+// FORMAT DATE
+// ==========================================
+
+function formatDate(dateString) {
+
+    if (!dateString) {
+        return "";
+    }
+
+
+    const date =
+        new Date(dateString);
+
+
+    if (Number.isNaN(date.getTime())) {
+        return "";
+    }
+
+
+    return date.toLocaleDateString(
+        "en-US",
+        {
+            year: "numeric",
+            month: "short"
+        }
+    );
+
+}
+
 
 // ==========================================
 // ESCAPE HTML
@@ -735,12 +1787,16 @@ function displayProjects(projects) {
 
 function escapeHTML(value) {
 
-    const div =
-        document.createElement("div");
+    if (value === null || value === undefined) {
+        return "";
+    }
 
-    div.textContent =
-        value ?? "";
 
-    return div.innerHTML;
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
 
 }
